@@ -3,7 +3,7 @@
   "name": "com.axiocairn/mcp",
   "title": "Axiocairn MCP",
   "description": "Portfolio risk MCP: exposure values with data dates, method notes and coverage gaps.",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "websiteUrl": "https://axiocairn.com/en/assistant",
   "remotes": [
     {
