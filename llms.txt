@@ -9,19 +9,22 @@ General research information, not personalized and not investment advice. No res
 - Primary Streamable HTTP endpoint: https://mcp.axiocairn.com/mcp
 - Discovery manifest: https://axiocairn.com/.well-known/mcp.json
 - OpenAPI 3.1 spec: https://axiocairn.com/openapi.json
+- Public 07:00 ET Daily Indices (OTS SHA-256 JSON): https://axiocairn.com/api/v2/indices/daily
+- 3-Second Instant Pre-Check API: https://axiocairn.com/api/v2/quick-check?ticker=TSLA
 - Connection guide: https://axiocairn.com/connect
 - Access overview: https://axiocairn.com/pricing
 
 ## Tools
 
-Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_luck`, `match_historical_regimes`) work without credentials across full US equities and ETFs. Optional `Authorization: Bearer <API_KEY>` unlocks full outputs across all 6 tools:
+Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_luck`, `match_historical_regimes`) plus free preview on `query_composite_risk` work without credentials across full US equities and ETFs. Optional `Authorization: Bearer <API_KEY>` unlocks full outputs across all 7 tools:
 
-- `check_portfolio`: Actual 2022 daily-NAV portfolio drawdown stress test, optional custom `weights`, PORT factor sensitivities (beta, downside beta, N_eff, systematic variance share), Euler Risk Contribution (MRC_i, RC_i, risk share s_i), calm-vs-crisis split-triangle correlation matrix, and mathematical ERC reference weights.
+- `check_portfolio`: Actual 2022 daily-NAV portfolio drawdown stress test, optional custom `weights`, PORT factor sensitivities (beta, upside/downside beta, N_eff, systematic variance share), Euler Risk Contribution (MRC_i, RC_i, risk share s_i), calm-vs-crisis split-triangle correlation matrix, 13F crowding quadrant, and mathematical ERC reference weights.
 - `verify_alpha_vs_luck`: Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. market-beta verification across full US equities & ETFs.
 - `match_historical_regimes`: 20-day historical forward payoff distributions across similar volatility regimes.
 - `get_insider_anomalies`: Market-structure tail-leverage anomaly flags (downside beta amplification, fat-tail expansion, composite volatility risk score).
 - `get_iv_trap_map`: 20d/60d realized volatility, 252-day volatility percentile, Gaussian VaR99, empirical ES99/CVaR99, and fat-tail ratio.
 - `scan_asymmetric_setups`: Low-volatility compression, controlled downside beta, and positive historical 20-day payoff skew screen.
+- `query_composite_risk`: Natural-language or structured multi-factor risk query filtering across Downside Beta, empirical 1d |ES99|, fat-tail ratio, 13F institutional crowding score (0-100), sector, and optional portfolio tickers.
 
 ## Documentation
 

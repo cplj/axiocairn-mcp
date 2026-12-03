@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.axiocairn/mcp",
   "title": "Axiocairn MCP",
-  "description": "Full US equity & ETF tail-risk MCP: PORT Euler attribution, custom weights, Downside Beta & alpha.",
-  "version": "2.3.0",
+  "description": "Full US equity & ETF risk MCP (7 tools): PORT Euler MRC, 13F crowding, composite screen & Beta+/-.",
+  "version": "2.4.0",
   "websiteUrl": "https://axiocairn.com/connect",
   "remotes": [
     {

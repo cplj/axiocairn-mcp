@@ -37,27 +37,41 @@ Optional authenticated access uses `Authorization: Bearer <API_KEY>` (see [axioc
 | Fat-tail crash loss vs. normal distribution | `get_iv_trap_map` (`ticker`) | 20d/60d realized vol, 252d vol percentile, Gaussian $\mathrm{VaR}_{99}$, empirical $\mathrm{ES}_{99}$, fat-tail ratio |
 | Crash-day beta amplification & tail-leverage flags | `get_insider_anomalies` (`ticker`) | Market-structure tail-leverage flags ($\beta^-$ amplification, fat-tail expansion, composite risk score) |
 | Screening low-vol compression + positive skew | `scan_asymmetric_setups` (`limit`) | Ranked US equity setups combining low vol percentile, controlled $\beta^-$, and P75/P25 asymmetry |
+| Multi-factor composite screening (crowding + tail loss + $\beta^-$) | `query_composite_risk` (`query`, `min_beta_down`, `min_crowding`, `min_es99_abs_pct`, `min_fat_tail`, `sector`, `tickers`, `limit`) | Natural-language or structured composite risk screen with 13F institutional crowding score (`0–100`), quadrant tag, $\beta^+/\beta^-$ asymmetry, and optional portfolio Euler summary |
 
-## Access Tiers: 3 Free Keyless vs. 6 Full Tools
+## Access Tiers: 3 Free Keyless vs. 7 Full Tools
 
 | Capability | Free Keyless Trial (No API Key) | Authenticated Full Access (Core / Pro / Desk) |
 |---|---|---|
-| Protocol & discovery | Full `initialize` + `tools/list` | Full `initialize` + `tools/list` |
+| Protocol & discovery | Full `initialize` + `tools/list` (all 7 tools) | Full `initialize` + `tools/list` (all 7 tools) |
 | US equity & ETF universe | Full US equities & ETFs (Tier 1 + Tier 2 on-demand) | Full US equities & ETFs (Tier 1 + Tier 2 on-demand) |
-| `check_portfolio` (with custom `weights` & PORT Euler MRC) | Full PORT attribution + Euler $\mathrm{MRC}_i$ / $s_i$ | Full PORT attribution + higher rate limits |
+| `check_portfolio` (with custom `weights` & PORT Euler MRC) | Full PORT attribution + Euler $\mathrm{MRC}_i$ / $s_i$ + 13F crowding quadrant | Full PORT attribution + higher rate limits |
 | `verify_alpha_vs_luck` | Full OLS + Newey-West HAC output | Full OLS + Newey-West HAC output |
 | `match_historical_regimes` | Top 3 historical regimes | All 10 historical regimes unlocked |
+| `query_composite_risk` | Free preview (up to 5 matches + 13F crowding scores) | Full composite screener (up to 50 matches) |
 | `get_iv_trap_map`, `get_insider_anomalies`, `scan_asymmetric_setups` | Preview / top #1 setup | Full outputs & top 7 ranked asymmetric setups |
+
+## Public Daily 07:00 ET Benchmark Index (JSON + SHA-256 Attestation)
+
+AI agents and researchers can cite the daily public **Axiocairn Tail-Stress & 13F Crowding Index** without credentials:
+
+```bash
+curl -s https://axiocairn.com/api/v2/indices/daily
+```
+
+Returns the daily market-wide tail-stress reading, 13F crowding aggregate, Top 10 `Crowded Exit` underlying equities (excluding daily-reset leveraged trading ETFs), and a canonical `ots_attestation.canonical_sha256` digest. Single-ticker 3-second pre-checks are also open at `GET https://axiocairn.com/api/v2/quick-check?ticker=TSLA`.
 
 ## Example Prompts
 
 1. *"Call Axiocairn `check_portfolio` on `$200,000` across `SOFI, NVDA, MSFT, TSLA, PLTR` with weights `[20, 30, 20, 15, 15]`, and show each holding's Euler $\mathrm{MRC}_i$, risk share $s_i$, and calm-vs-crisis correlation jump."*
-2. *"Call Axiocairn `verify_alpha_vs_luck` on `NVDA`, `TSLA`, and `DUOL` and compare their Newey-West HAC $t$-stats against crash-day $\beta^-$."*
-3. *"Call Axiocairn `match_historical_regimes` on `SCHD` to inspect its 20-day P75 vs. P25 historical payoff across similar volatility regimes."*
+2. *"Call Axiocairn `query_composite_risk` to find US stocks with Downside $\beta^- \ge 1.5$, empirical 1-day $|\mathrm{ES}_{99}| \ge 10\%$, and high 13F institutional crowding (`min_crowding: 65`)."*
+3. *"Call Axiocairn `verify_alpha_vs_luck` on `NVDA`, `TSLA`, and `DUOL` and compare their Newey-West HAC $t$-stats against crash-day $\beta^-$."*
+4. *"Call Axiocairn `match_historical_regimes` on `SCHD` to inspect its 20-day P75 vs. P25 historical payoff across similar volatility regimes."*
 
 ## Web Workspace & Machine-Readable Discovery
 
-- **PORT Portfolio Bench & 1-Click Desk Cards**: https://axiocairn.com/bench
+- **PORT Portfolio Bench, 3-Sec Pre-Check & 1-Click Desk Cards**: https://axiocairn.com/bench
+- **Public 07:00 ET Tail-Stress & 13F Crowding Index**: https://axiocairn.com/api/v2/indices/daily
 - **Alpha vs. Luck Verifier**: https://axiocairn.com/verify
 - **Formula Lab**: https://axiocairn.com/formulas
 - **Connection Guide**: https://axiocairn.com/connect

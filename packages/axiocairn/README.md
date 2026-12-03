@@ -1,6 +1,6 @@
 # axiocairn
 
-Connection details for the **Axiocairn MCP server**, a hosted remote Streamable HTTP service for quantitative tail-risk and PORT attribution across full US equities and ETFs (500 instant snapshot + NYSE/NASDAQ/AMEX on-demand with 24h cache): 2022 daily-NAV crash stress tests, crash-day Downside Beta, constant-correlation crisis covariance (delta=0.08), custom portfolio weights, Euler Risk Contribution (MRC_i / RC_i / s_i), Newey-West HAC alpha checks, and 20-day historical volatility regimes.
+Connection details for the **Axiocairn MCP server** (7 tools), a hosted remote Streamable HTTP service for quantitative tail-risk, PORT attribution, and 13F institutional crowding across full US equities and ETFs (500 instant snapshot + NYSE/NASDAQ/AMEX on-demand with 24h cache): 2022 daily-NAV crash stress tests, Upside/Downside Beta, constant-correlation crisis covariance (delta=0.08), custom portfolio weights, Euler Risk Contribution (MRC_i / RC_i / s_i), composite risk queries, Newey-West HAC alpha checks, and daily 07:00 ET OTS-attested benchmark indices.
 
 This package contains no server code and no research content. Run `axiocairn` to print the endpoint and connection guide.
 
