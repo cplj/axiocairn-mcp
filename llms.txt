@@ -1,27 +1,32 @@
 # Axiocairn MCP
 
-> Check holdings exposure, run what-if scenarios, estimate trading cost and capacity, review backtest discipline, and read published research reports with their data dates and limits, through a hosted MCP server.
+> Remote Streamable HTTP MCP server providing deterministic US equity tail-risk analytics across Top 500 US equities and ETFs: 2022 crash stress tests, crash-day Downside Beta (SPY <= -1%), Ledoit-Wolf crisis covariance, Euler Marginal Risk Contribution, OLS + Newey-West HAC alpha checks, empirical CVaR99 fat-tail ratios, and 20-day historical volatility regimes.
 
-Research information, not investment advice. Account authorization is required. Access follows account permissions. Client compatibility must be checked individually. The connection analyzes holdings you provide, stores the daily-close conditions you set, and reads existing reports. Where your plan allows, it can request a new stock model assessment, which uses generation allowance. Company research and event research are not generated on request yet. It does not place trades or manage accounts.
+General research information, not personalized and not investment advice. No result or performance is promised. Built on US daily equity data (split and dividend adjusted; includes public Yahoo Finance market data, 2020-2026) and official SEC EDGAR filings where cited.
 
 ## Connect
 
-- General Streamable HTTP endpoint, verified in claude.ai web on 2026-10-27: https://axiocairn.com/mcp
-- ChatGPT endpoint, verified in ChatGPT web on 2026-10-27: https://axiocairn.com/mcp/chatgpt
-- Grok endpoint, verification pending: https://axiocairn.com/mcp/grok
-- Muse endpoint, verification pending: https://axiocairn.com/mcp/muse
-- [Connection guide](https://axiocairn.com/en/assistant): setup and account authorization steps.
+- Primary Streamable HTTP endpoint: https://mcp.axiocairn.com/mcp
+- Discovery manifest: https://axiocairn.com/.well-known/mcp.json
+- OpenAPI 3.1 spec: https://axiocairn.com/openapi.json
+- Connection guide: https://axiocairn.com/connect
+- Access overview: https://axiocairn.com/pricing
 
 ## Tools
 
-Areas covered: holdings exposure and what-if scenarios; trading cost and capacity; backtest discipline and data-quality checks; saved daily-close conditions; published research reports, schedules and the weekly House View; help topics and plan details. After authorization, tools/list is the authority for current names, descriptions and input schemas. Unauthenticated discovery returns an authorization error.
+Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_luck`, `match_historical_regimes`) work without credentials. Optional `Authorization: Bearer <API_KEY>` unlocks full outputs across all 6 tools:
 
-Preserve report links, data dates, missing fields and limitations. Expected publication times do not establish availability. Weekends and market holidays retain the latest trading day's data; today's report may be absent. Reader is the free tier, with limited look-ups, delayed briefs and limited history.
+- `check_portfolio`: Historical 2022 drawdown stress test, crash-day Downside Beta, Ledoit-Wolf crisis covariance, and Euler Marginal Risk Contribution.
+- `verify_alpha_vs_luck`: Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. market-beta verification.
+- `match_historical_regimes`: 20-day historical forward payoff distributions across similar volatility regimes.
+- `get_insider_anomalies`: Discretionary non-10b5-1 SEC Form 4 filing flags and tail-beta concentration checks.
+- `get_iv_trap_map`: Volatility percentiles and empirical CVaR99 fat-tail ratio vs. Gaussian VaR99.
+- `scan_asymmetric_setups`: Low-volatility compression, controlled downside beta, and positive historical 20-day payoff skew screen.
 
 ## Documentation
 
-- [README](https://github.com/cplj/axiocairn-mcp/blob/main/README.md): configuration templates, tool reference and limits.
-- [Metadata](https://github.com/cplj/axiocairn-mcp/blob/main/server.json): com.axiocairn/mcp and the hosted remote; metadata does not establish a Registry listing.
-- [Service status](https://axiocairn.com/en/status): timing and known gaps.
-- [Terms](https://axiocairn.com/en/terms): report content licensing.
-- [Disclosure](https://axiocairn.com/en/disclaimer): research limits.
+- [README](https://github.com/cplj/axiocairn-mcp/blob/main/README.md)
+- [Metadata](https://github.com/cplj/axiocairn-mcp/blob/main/server.json)
+- [Formulas](https://axiocairn.com/formulas)
+- [Terms](https://axiocairn.com/terms)
+- [Privacy](https://axiocairn.com/privacy)

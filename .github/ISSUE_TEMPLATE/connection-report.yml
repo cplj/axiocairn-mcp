@@ -13,7 +13,7 @@ body:
     id: endpoint
     attributes:
       label: Endpoint used
-      placeholder: https://axiocairn.com/mcp
+      placeholder: https://mcp.axiocairn.com/mcp
     validations:
       required: true
   - type: input

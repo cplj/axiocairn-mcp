@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/cplj/axiocairn-mcp/blob/main/SECURITY.md
     about: Report vulnerabilities privately. Do not open a public issue.
   - name: Account or report access
-    url: https://axiocairn.com/en/assistant
+    url: https://axiocairn.com/connect
     about: Connection guide and troubleshooting for the hosted service.

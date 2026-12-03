@@ -1,11 +1,11 @@
 {
   "name": "axiocairn",
-  "description": "Check holdings exposure, run what-if scenarios, estimate trading cost and capacity, and read published research through a remote MCP server. Account authorization is required; Cursor connection verification is pending.",
-  "version": "1.0.0",
+  "description": "Quantitative US equity tail-risk MCP: historical 2022 drawdown stress tests, crash-day Downside Beta, Ledoit-Wolf crisis covariance, Euler MRC, Newey-West HAC alpha checks, and 20-day historical regime matching across Top 500 US equities.",
+  "version": "2.2.0",
   "author": {
     "name": "Axiocairn Team"
   },
-  "homepage": "https://axiocairn.com",
+  "homepage": "https://axiocairn.com/connect",
   "repository": "https://github.com/cplj/axiocairn-mcp",
   "license": "MIT"
 }
