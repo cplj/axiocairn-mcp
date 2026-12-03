@@ -1,6 +1,6 @@
 # Axiocairn MCP
 
-> Remote Streamable HTTP MCP server providing deterministic multi-crisis tail-risk and PORT factor analytics across full US equities and ETFs (500 flagship US tickers at 0ms + NYSE/NASDAQ/AMEX stocks and ETFs on-demand with 24h cache): 5-crisis historical crash replay (2008 · 2020 · 2022 daily-NAV · 2024 · 1970s), crash-day Downside Beta (SPY <= -1%), constant-correlation crisis covariance (delta=0.08), Euler Risk Contribution (MRC_i / RC_i / s_i) with custom weights, 13F crowding, zero-upload SHA-256 audit reports, OLS + Newey-West HAC alpha checks, empirical ES99/CVaR99 fat-tail ratios, and 20-day historical volatility regimes.
+> Remote Streamable HTTP MCP server providing deterministic multi-crisis tail-risk and PORT factor analytics across full US equities and ETFs (500 flagship US tickers at 0ms + NYSE/NASDAQ/AMEX stocks and ETFs on-demand with 24h cache): arbitrary-severity crash stress testing (-5% flash crashes to -60% systemic drawdowns with custom crisis correlation and historical crisis presets), crash-day Downside Beta (SPY <= -1%), constant-correlation crisis covariance (delta=0.08), Euler Risk Contribution (MRC_i / RC_i / s_i) with custom weights, 13F crowding, zero-upload SHA-256 audit reports, OLS + Newey-West HAC alpha checks, empirical ES99/CVaR99 fat-tail ratios, and 20-day historical volatility regimes.
 
 General research information, not personalized and not investment advice. No result or performance is promised. Built on US daily equity data (split and dividend adjusted; includes public Yahoo Finance market data, 2020-2026) and official SEC EDGAR filings where cited.
 
@@ -10,7 +10,7 @@ General research information, not personalized and not investment advice. No res
 - Discovery manifest: https://axiocairn.com/.well-known/mcp.json
 - OpenAPI 3.1 spec: https://axiocairn.com/openapi.json
 - Public 07:00 ET Daily Indices (OTS SHA-256 JSON): https://axiocairn.com/api/v2/indices/daily
-- 5-Crisis Historical Stress Replay API (2008/2020/2022/2024/1970s): https://axiocairn.com/api/v2/crisis-replay
+- Arbitrary-Severity Crash Stress & Historical Reference API (`shock_pct`, `crisis_rho`): https://axiocairn.com/api/v2/crisis-replay
 - Zero-Upload Audit PDF Formula Attestation API: https://axiocairn.com/api/v2/report-attestation
 - 3-Second Instant Pre-Check API: https://axiocairn.com/api/v2/quick-check?ticker=TSLA
 - Connection guide: https://axiocairn.com/connect
@@ -20,7 +20,7 @@ General research information, not personalized and not investment advice. No res
 
 Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_luck`, `match_historical_regimes`) plus free preview on `query_composite_risk` work without credentials across full US equities and ETFs. Optional `Authorization: Bearer <API_KEY>` unlocks full outputs across all 7 tools:
 
-- `check_portfolio`: 5-crisis historical crash replay (2008 GFC, 2020 COVID, observed 2022 daily-NAV Rate Shock, 2024 Yen Carry, 1970s Stagflation), optional custom `weights`, PORT factor sensitivities (beta, upside/downside beta, N_eff, systematic variance share), Euler Risk Contribution (MRC_i, RC_i, risk share s_i), calm-vs-crisis split-triangle correlation matrix, 13F crowding quadrant, and mathematical ERC reference weights.
+- `check_portfolio`: arbitrary-severity crash stress (-5% to -60% with custom crisis correlation and historical reference presets), optional custom `weights`, PORT factor sensitivities (beta, upside/downside beta, N_eff, systematic variance share), Euler Risk Contribution (MRC_i, RC_i, risk share s_i), calm-vs-crisis split-triangle correlation matrix, 13F crowding quadrant, and mathematical ERC reference weights.
 - `verify_alpha_vs_luck`: Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. market-beta verification across full US equities & ETFs.
 - `match_historical_regimes`: 20-day historical forward payoff distributions across similar volatility regimes.
 - `get_insider_anomalies`: Market-structure tail-leverage anomaly flags (downside beta amplification, fat-tail expansion, composite volatility risk score).

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Connect AI assistants to Axiocairn multi-crisis US equity tail-risk analytics via Streamable HTTP MCP: 5-crisis crash replay (2008–1970s), Downside Beta, Euler MRC, 13F crowding, and Newey-West HAC alpha checks.">
+  <meta name="description" content="Connect AI assistants to Axiocairn US equity tail-risk analytics via Streamable HTTP MCP: arbitrary-severity crash stress (-5% flash crashes to -60% systemic drawdowns), Downside Beta, Euler MRC, 13F crowding, and Newey-West HAC alpha checks.">
   <title>Axiocairn MCP</title>
   <style>
     :root { color-scheme: light; font: 17px/1.65 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111827; background: #ffffff; }
@@ -43,7 +43,7 @@
     <p>Anonymous <code>tools/list</code> and 3 keyless tools work without credentials across full US equities and ETFs. Optional authenticated access uses <code>Authorization: Bearer &lt;API_KEY&gt;</code>.</p>
     <h2>7 MCP Tools</h2>
     <div class="grid">
-      <article><h3>check_portfolio</h3><p>5-crisis historical crash replay (2008 · 2020 · 2022 daily-NAV · 2024 · 1970s), optional custom weights, PORT factor sensitivity, constant-correlation crisis covariance (δ=0.08), 13F crowding quadrant, and Euler Risk Contribution (MRC_i / RC_i / s_i).</p></article>
+      <article><h3>check_portfolio</h3><p>Arbitrary-severity crash stress (-5% flash crashes to -60% systemic drawdowns with custom crisis correlation and historical reference presets), optional custom weights, PORT factor sensitivity, constant-correlation crisis covariance (δ=0.08), 13F crowding quadrant, and Euler Risk Contribution (MRC_i / RC_i / s_i).</p></article>
       <article><h3>verify_alpha_vs_luck</h3><p>Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. hidden high-beta market exposure across full US equities and ETFs.</p></article>
       <article><h3>match_historical_regimes</h3><p>20-day realized forward payoff distribution across similar historical volatility regimes since 2020.</p></article>
       <article><h3>get_insider_anomalies</h3><p>Market-structure tail-leverage anomaly flags (downside beta amplification, fat-tail expansion, composite volatility risk score).</p></article>
@@ -51,8 +51,8 @@
       <article><h3>scan_asymmetric_setups</h3><p>Low-volatility compression, controlled downside beta, and positive historical 20-day payoff skew screen.</p></article>
       <article><h3>query_composite_risk</h3><p>Natural-language or structured multi-factor risk query across Downside Beta, empirical 1d |ES99|, fat-tail ratio, and 13F institutional crowding (0–100).</p></article>
     </div>
-    <h2>Public Benchmark, 5-Crisis Replay &amp; Audit Attestation APIs</h2>
-    <p>Daily market-wide tail-stress and 13F crowding benchmark with SHA-256 attestation: <a href="https://axiocairn.com/api/v2/indices/daily"><code>/api/v2/indices/daily</code></a>. Deterministic 5-crisis stress replay (2008, 2020, observed 2022 NAV, 2024 Yen Carry, 1970s Stagflation): <a href="https://axiocairn.com/api/v2/crisis-replay"><code>/api/v2/crisis-replay</code></a>. Zero-upload audit PDF formula attestation: <a href="https://axiocairn.com/api/v2/report-attestation"><code>/api/v2/report-attestation</code></a>. 3-second pre-check: <a href="https://axiocairn.com/api/v2/quick-check?ticker=TSLA"><code>/api/v2/quick-check</code></a>.</p>
+    <h2>Public Benchmark, Crash Stress &amp; Audit Attestation APIs</h2>
+    <p>Daily market-wide tail-stress and 13F crowding benchmark with SHA-256 attestation: <a href="https://axiocairn.com/api/v2/indices/daily"><code>/api/v2/indices/daily</code></a>. Continuous arbitrary-severity crash stress (-5% to -60% + custom crisis correlation &amp; historical presets): <a href="https://axiocairn.com/api/v2/crisis-replay"><code>/api/v2/crisis-replay</code></a>. Zero-upload audit PDF formula attestation: <a href="https://axiocairn.com/api/v2/report-attestation"><code>/api/v2/report-attestation</code></a>. 3-second pre-check: <a href="https://axiocairn.com/api/v2/quick-check?ticker=TSLA"><code>/api/v2/quick-check</code></a>.</p>
   </main>
   <footer>
     <p>Axiocairn Team &middot; <a href="mailto:support@axiocairn.com">support@axiocairn.com</a> &middot; <a href="https://axiocairn.com/terms">Terms</a> &middot; <a href="https://axiocairn.com/privacy">Privacy</a></p>

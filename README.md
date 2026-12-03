@@ -31,7 +31,7 @@ Optional authenticated access uses `Authorization: Bearer <API_KEY>` (see [axioc
 
 | User Prompt Intent | Recommended MCP Tool | Key Quantitative Output |
 |---|---|---|
-| Portfolio crash loss, concentration, or custom weights | `check_portfolio` (`tickers`, optional `weights`, `portfolio_usd`) | 5-crisis crash replay (2008 · 2020 · observed 2022 daily-NAV · 2024 · 1970s), PORT factor sensitivities ($\beta$, $\beta^-$, $N_{\text{eff}}$), Euler $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$, calm-vs-crisis correlation matrix, math $w_{\text{ERC}}$ reference |
+| Portfolio crash loss, concentration, or custom weights | `check_portfolio` (`tickers`, optional `weights`, `portfolio_usd`) | arbitrary-severity crash stress (-5% short-term sell-offs & flash crashes to -60% systemic drawdowns + custom crisis correlation & historical presets), PORT factor sensitivities ($\beta$, $\beta^-$, $N_{\text{eff}}$), Euler $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$, calm-vs-crisis correlation matrix, math $w_{\text{ERC}}$ reference |
 | Separating real alpha from high-beta market exposure | `verify_alpha_vs_luck` (`ticker`) | Annualized OLS alpha, Newey-West HAC $t$-stat (`L=5`), $R^2$, static $\beta$ vs. crash-day $\beta^-$ |
 | Historical 20-day payoff after similar volatility | `match_historical_regimes` (`ticker`) | Top 10 non-overlapping 20-day matched regimes since 2020 with P25 / Median / P75 skew |
 | Fat-tail crash loss vs. normal distribution | `get_iv_trap_map` (`ticker`) | 20d/60d realized vol, 252d vol percentile, Gaussian $\mathrm{VaR}_{99}$, empirical $\mathrm{ES}_{99}$, fat-tail ratio |
@@ -61,7 +61,7 @@ curl -s https://axiocairn.com/api/v2/indices/daily
 
 Returns the daily market-wide tail-stress reading, 13F crowding aggregate, Top 10 `Crowded Exit` underlying equities (excluding daily-reset leveraged trading ETFs), and a canonical `ots_attestation.canonical_sha256` digest. Additional public/keyless REST endpoints include:
 
-- **5-Crisis Historical Stress Replay (`GET`/`POST /api/v2/crisis-replay`)**: Shared-Y underwater drawdown curves, dollar loss, and recovery trading days across 2008 GFC, 2020 COVID, observed 2022 daily-NAV Rate Shock, 2024 Yen Carry, and 1970s Stagflation with SHA-256 formula digest.
+- **Arbitrary-Severity Crash Stress & Historical Reference Replay (`GET`/`POST /api/v2/crisis-replay`)**: Continuous stress engine covering any shock depth (`-5%` short-term sell-offs & flash crashes to `-60%` systemic drawdowns) and custom crisis correlation (`ρ`), plus historical crisis presets, shared-Y underwater curves, and SHA-256 formula digest.
 - **Zero-Upload Audit PDF Attestation (`GET /api/v2/report-attestation`)**: Returns canonical server formula SHA-256 and entitlement status without uploading or storing portfolio holdings, backing 1-click verifiable client-side risk reports on `/bench`.
 - **3-Second Instant Pre-Check (`GET /api/v2/quick-check?ticker=TSLA`)**: Single-ticker $\beta^+/\beta^-$ asymmetry, empirical $\mathrm{ES}_{99}$, and 13F crowding score.
 

@@ -31,7 +31,7 @@
 
 | 使用者提問意圖 | 建議呼叫工具 | 核心定量輸出 |
 |---|---|---|
-| 持倉崩盤回撤、風險集中度或自訂權重歸因 | `check_portfolio`（支援 `tickers`、選填 `weights`、`portfolio_usd`） | 五大歷史危機重演（2008 · 2020 · 2022 實證逐日淨值 · 2024 · 1970s）、PORT 因子敏感度（$\beta$、$\beta^-$、$N_{\text{eff}}$）、歐拉 $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$、平靜 vs 危機雙三角相關矩陣、純數學 $w_{\text{ERC}}$ 基準 |
+| 持倉崩盤回撤、風險集中度或自訂權重歸因 | `check_portfolio`（支援 `tickers`、選填 `weights`、`portfolio_usd`） | 從 -5% 短期閃崩到 -60% 系統性崩盤的任意跌幅與危機相關跳升壓力預演（含歷史危機範例參考）、PORT 因子敏感度（$\beta$、$\beta^-$、$N_{\text{eff}}$）、歐拉 $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$、平靜 vs 危機雙三角相關矩陣、純數學 $w_{\text{ERC}}$ 基準 |
 | 區分真實 Alpha 與高 $\beta$ 大盤槓桿 | `verify_alpha_vs_luck`（`ticker`） | 年化 OLS $\alpha$、Newey-West HAC $t$ 值（`L=5`）、$R^2$、靜態 $\beta$ vs 崩盤日 $\beta^-$ |
 | 查詢相似波動狀態後 20 日歷史分布 | `match_historical_regimes`（`ticker`） | 2020 年以來最相近 10 組非重疊 20 日歷史區間與 P25 / 中位數 / P75 報酬偏態 |
 | 比較厚尾崩盤損失與常態分布低估幅度 | `get_iv_trap_map`（`ticker`） | 20d/60d 實現波動率、252d 波動分位、高斯 $\mathrm{VaR}_{99}$、經驗 $\mathrm{ES}_{99}$、肥尾倍數 |
@@ -61,7 +61,7 @@ curl -s https://axiocairn.com/api/v2/indices/daily
 
 回傳每日市場尾險壓力指數、13F 擁擠度彙總、Top 10 踩踏擁擠原生美股清單（已排除日內重設槓桿交易 ETF）與 `ots_attestation.canonical_sha256` 存證雜湊。其他公開／免金鑰 REST 端點包含：
 
-- **五大歷史極端危機重放（`GET`/`POST /api/v2/crisis-replay`）**：涵蓋 2008 金融海嘯、2020 疫情熔斷、2022 實證逐日淨值暴力升息、2024 日圓套息與 1970s 停滯性通膨之共享 Y 軸水下回撤曲線、預估修復天數與公式 SHA-256 指紋。
+- **任意幅度崩盤壓力引擎與歷史範例參考（`GET`/`POST /api/v2/crisis-replay`）**：支援 `-5%` 短期閃崩至 `-60%` 系統性崩盤之任意跌幅與自訂危機相關 `ρ` 即時壓測，並附歷史危機範例水下曲線與公式 SHA-256 指紋。
 - **零上傳機構審計 PDF 存證（`GET /api/v2/report-attestation`）**：不傳送亦不儲存任何持倉，僅核發伺服器端公式 SHA-256 指紋與權限狀態，支援 `/bench` 客戶端本地產生可驗證機構風控報告。
 - **3 秒單股極速預檢（`GET /api/v2/quick-check?ticker=TSLA`）**：即時查詢 $\beta^+/\beta^-$ 不對稱、經驗 $\mathrm{ES}_{99}$ 與 13F 擁擠評分。
 
