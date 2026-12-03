@@ -59,7 +59,11 @@ AI 代理與研究人員無須憑證即可引用每日 **Axiocairn Tail-Stress &
 curl -s https://axiocairn.com/api/v2/indices/daily
 ```
 
-回傳每日市場尾險壓力指數、13F 擁擠度彙總、Top 10 踩踏擁擠原生美股清單（已排除日內重設槓桿交易 ETF）與 `ots_attestation.canonical_sha256` 存證雜湊。3 秒單股極速預檢端點為 `GET https://axiocairn.com/api/v2/quick-check?ticker=TSLA`。
+回傳每日市場尾險壓力指數、13F 擁擠度彙總、Top 10 踩踏擁擠原生美股清單（已排除日內重設槓桿交易 ETF）與 `ots_attestation.canonical_sha256` 存證雜湊。其他公開／免金鑰 REST 端點包含：
+
+- **五大歷史極端危機重放（`GET`/`POST /api/v2/crisis-replay`）**：涵蓋 2008 金融海嘯、2020 疫情熔斷、2022 實證逐日淨值暴力升息、2024 日圓套息與 1970s 停滯性通膨之共享 Y 軸水下回撤曲線、預估修復天數與公式 SHA-256 指紋。
+- **零上傳機構審計 PDF 存證（`GET /api/v2/report-attestation`）**：不傳送亦不儲存任何持倉，僅核發伺服器端公式 SHA-256 指紋與權限狀態，支援 `/bench` 客戶端本地產生可驗證機構風控報告。
+- **3 秒單股極速預檢（`GET /api/v2/quick-check?ticker=TSLA`）**：即時查詢 $\beta^+/\beta^-$ 不對稱、經驗 $\mathrm{ES}_{99}$ 與 13F 擁擠評分。
 
 ## 網頁工作台與文件
 

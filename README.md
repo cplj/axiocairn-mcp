@@ -59,7 +59,11 @@ AI agents and researchers can cite the daily public **Axiocairn Tail-Stress & 13
 curl -s https://axiocairn.com/api/v2/indices/daily
 ```
 
-Returns the daily market-wide tail-stress reading, 13F crowding aggregate, Top 10 `Crowded Exit` underlying equities (excluding daily-reset leveraged trading ETFs), and a canonical `ots_attestation.canonical_sha256` digest. Single-ticker 3-second pre-checks are also open at `GET https://axiocairn.com/api/v2/quick-check?ticker=TSLA`.
+Returns the daily market-wide tail-stress reading, 13F crowding aggregate, Top 10 `Crowded Exit` underlying equities (excluding daily-reset leveraged trading ETFs), and a canonical `ots_attestation.canonical_sha256` digest. Additional public/keyless REST endpoints include:
+
+- **5-Crisis Historical Stress Replay (`GET`/`POST /api/v2/crisis-replay`)**: Shared-Y underwater drawdown curves, dollar loss, and recovery trading days across 2008 GFC, 2020 COVID, observed 2022 daily-NAV Rate Shock, 2024 Yen Carry, and 1970s Stagflation with SHA-256 formula digest.
+- **Zero-Upload Audit PDF Attestation (`GET /api/v2/report-attestation`)**: Returns canonical server formula SHA-256 and entitlement status without uploading or storing portfolio holdings, backing 1-click verifiable client-side risk reports on `/bench`.
+- **3-Second Instant Pre-Check (`GET /api/v2/quick-check?ticker=TSLA`)**: Single-ticker $\beta^+/\beta^-$ asymmetry, empirical $\mathrm{ES}_{99}$, and 13F crowding score.
 
 ## Example Prompts
 

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.axiocairn/mcp",
   "title": "Axiocairn MCP",
-  "description": "Full US equity & ETF risk MCP (7 tools): PORT Euler MRC, 13F crowding, composite screen & Beta+/-.",
-  "version": "2.4.0",
+  "description": "US equity & ETF risk MCP (7 tools): PORT Euler MRC, 5-crisis replay, 13F crowding & audit PDFs.",
+  "version": "2.5.0",
   "websiteUrl": "https://axiocairn.com/connect",
   "remotes": [
     {

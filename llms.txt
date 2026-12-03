@@ -10,6 +10,8 @@ General research information, not personalized and not investment advice. No res
 - Discovery manifest: https://axiocairn.com/.well-known/mcp.json
 - OpenAPI 3.1 spec: https://axiocairn.com/openapi.json
 - Public 07:00 ET Daily Indices (OTS SHA-256 JSON): https://axiocairn.com/api/v2/indices/daily
+- 5-Crisis Historical Stress Replay API (2008/2020/2022/2024/1970s): https://axiocairn.com/api/v2/crisis-replay
+- Zero-Upload Audit PDF Formula Attestation API: https://axiocairn.com/api/v2/report-attestation
 - 3-Second Instant Pre-Check API: https://axiocairn.com/api/v2/quick-check?ticker=TSLA
 - Connection guide: https://axiocairn.com/connect
 - Access overview: https://axiocairn.com/pricing
