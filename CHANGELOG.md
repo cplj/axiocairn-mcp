@@ -2,6 +2,7 @@
 
 One line per update, newest first.
 
+- 2026-12-03: Version 2.3.0. Expanded coverage to full US equities and ETFs (500 instant snapshot + NYSE/NASDAQ/AMEX on-demand with 24h cache), added custom portfolio `weights` and PORT-style Euler Risk Contribution (`MRC_i` / `RC_i` / `s_i` + calm-vs-crisis correlation matrix) to `check_portfolio`, and added an AI agent trigger matrix and Free vs. Full tool tier table.
 - 2026-12-03: Version 2.2.0. Updated to the Streamable HTTP endpoint (`https://mcp.axiocairn.com/mcp`), anonymous `tools/list` with keyless tools, and the 6 user-question US equity tail-risk tools (`check_portfolio`, `verify_alpha_vs_luck`, `match_historical_regimes`, `get_insider_anomalies`, `get_iv_trap_map`, `scan_asymmetric_setups`).
 - 2026-10-31: Version 0.2.0. Tool reference now lists the tools an authorized connection can see, and the description and scope notes lead with what the server does.
 - 2026-10-27: Added a 30-second demo, a 60-second trial and updated connection status in both READMEs, the docs page and llms.txt.

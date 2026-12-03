@@ -6,7 +6,7 @@
   <meta name="description" content="Connect AI assistants to Axiocairn US equity tail-risk analytics via Streamable HTTP MCP: 2022 stress tests, crash-day Downside Beta, Euler MRC, and Newey-West HAC alpha checks.">
   <title>Axiocairn MCP</title>
   <style>
-    :root { color-scheme: light; font: 17px/1.65 system-ui, sans-serif; color: #111827; background: #ffffff; }
+    :root { color-scheme: light; font: 17px/1.65 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111827; background: #ffffff; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     a { color: #0f4c81; text-underline-offset: .18em; }
@@ -35,19 +35,19 @@
       <a href="https://axiocairn.com/pricing">Access Overview</a>
     </nav>
     <h1>Axiocairn MCP</h1>
-    <p class="intro">Remote Streamable HTTP MCP server for quantitative US equity tail-risk analytics across Top 500 US equities and ETFs. General research information, not investment advice.</p>
+    <p class="intro">Remote Streamable HTTP MCP server for quantitative tail-risk and PORT attribution across full US equities and ETFs (500 instant snapshot + NYSE/NASDAQ/AMEX on-demand with 24h cache). General research information, not investment advice.</p>
   </header>
   <main id="content">
     <h2>Remote Endpoint</h2>
     <p class="endpoint">https://mcp.axiocairn.com/mcp</p>
-    <p>Anonymous <code>tools/list</code> and 3 keyless tools work without credentials. Optional authenticated access uses <code>Authorization: Bearer &lt;API_KEY&gt;</code>.</p>
+    <p>Anonymous <code>tools/list</code> and 3 keyless tools work without credentials across full US equities and ETFs. Optional authenticated access uses <code>Authorization: Bearer &lt;API_KEY&gt;</code>.</p>
     <h2>6 MCP Tools</h2>
     <div class="grid">
-      <article><h3>check_portfolio</h3><p>Historical 2022 drawdown stress test, crash-day Downside Beta, Ledoit-Wolf crisis covariance, and Euler Marginal Risk Contribution.</p></article>
-      <article><h3>verify_alpha_vs_luck</h3><p>Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. hidden high-beta market exposure.</p></article>
+      <article><h3>check_portfolio</h3><p>Actual 2022 daily-NAV drawdown stress test, optional custom weights, PORT factor sensitivity, constant-correlation crisis covariance (δ=0.08), and Euler Risk Contribution (MRC_i / RC_i / s_i).</p></article>
+      <article><h3>verify_alpha_vs_luck</h3><p>Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. hidden high-beta market exposure across full US equities and ETFs.</p></article>
       <article><h3>match_historical_regimes</h3><p>20-day realized forward payoff distribution across similar historical volatility regimes since 2020.</p></article>
-      <article><h3>get_insider_anomalies</h3><p>Discretionary non-10b5-1 SEC Form 4 filing flags and tail-beta concentration checks.</p></article>
-      <article><h3>get_iv_trap_map</h3><p>Volatility percentiles and empirical CVaR99 fat-tail ratio compared with Gaussian VaR99.</p></article>
+      <article><h3>get_insider_anomalies</h3><p>Market-structure tail-leverage anomaly flags (downside beta amplification, fat-tail expansion, composite volatility risk score).</p></article>
+      <article><h3>get_iv_trap_map</h3><p>20d/60d realized volatility, 252d volatility percentile, Gaussian VaR99, empirical ES99/CVaR99, and fat-tail ratio.</p></article>
       <article><h3>scan_asymmetric_setups</h3><p>Low-volatility compression, controlled downside beta, and positive historical 20-day payoff skew screen.</p></article>
     </div>
   </main>

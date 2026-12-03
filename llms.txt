@@ -1,6 +1,6 @@
 # Axiocairn MCP
 
-> Remote Streamable HTTP MCP server providing deterministic US equity tail-risk analytics across Top 500 US equities and ETFs: 2022 crash stress tests, crash-day Downside Beta (SPY <= -1%), Ledoit-Wolf crisis covariance, Euler Marginal Risk Contribution, OLS + Newey-West HAC alpha checks, empirical CVaR99 fat-tail ratios, and 20-day historical volatility regimes.
+> Remote Streamable HTTP MCP server providing deterministic tail-risk and PORT factor analytics across full US equities and ETFs (500 flagship US tickers at 0ms + NYSE/NASDAQ/AMEX stocks and ETFs on-demand with 24h cache): 2022 daily-NAV crash stress tests, crash-day Downside Beta (SPY <= -1%), constant-correlation crisis covariance (delta=0.08), Euler Risk Contribution (MRC_i / RC_i / s_i) with custom weights, OLS + Newey-West HAC alpha checks, empirical ES99/CVaR99 fat-tail ratios, and 20-day historical volatility regimes.
 
 General research information, not personalized and not investment advice. No result or performance is promised. Built on US daily equity data (split and dividend adjusted; includes public Yahoo Finance market data, 2020-2026) and official SEC EDGAR filings where cited.
 
@@ -14,13 +14,13 @@ General research information, not personalized and not investment advice. No res
 
 ## Tools
 
-Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_luck`, `match_historical_regimes`) work without credentials. Optional `Authorization: Bearer <API_KEY>` unlocks full outputs across all 6 tools:
+Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_luck`, `match_historical_regimes`) work without credentials across full US equities and ETFs. Optional `Authorization: Bearer <API_KEY>` unlocks full outputs across all 6 tools:
 
-- `check_portfolio`: Historical 2022 drawdown stress test, crash-day Downside Beta, Ledoit-Wolf crisis covariance, and Euler Marginal Risk Contribution.
-- `verify_alpha_vs_luck`: Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. market-beta verification.
+- `check_portfolio`: Actual 2022 daily-NAV portfolio drawdown stress test, optional custom `weights`, PORT factor sensitivities (beta, downside beta, N_eff, systematic variance share), Euler Risk Contribution (MRC_i, RC_i, risk share s_i), calm-vs-crisis split-triangle correlation matrix, and mathematical ERC reference weights.
+- `verify_alpha_vs_luck`: Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. market-beta verification across full US equities & ETFs.
 - `match_historical_regimes`: 20-day historical forward payoff distributions across similar volatility regimes.
-- `get_insider_anomalies`: Discretionary non-10b5-1 SEC Form 4 filing flags and tail-beta concentration checks.
-- `get_iv_trap_map`: Volatility percentiles and empirical CVaR99 fat-tail ratio vs. Gaussian VaR99.
+- `get_insider_anomalies`: Market-structure tail-leverage anomaly flags (downside beta amplification, fat-tail expansion, composite volatility risk score).
+- `get_iv_trap_map`: 20d/60d realized volatility, 252-day volatility percentile, Gaussian VaR99, empirical ES99/CVaR99, and fat-tail ratio.
 - `scan_asymmetric_setups`: Low-volatility compression, controlled downside beta, and positive historical 20-day payoff skew screen.
 
 ## Documentation

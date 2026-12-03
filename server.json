@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.axiocairn/mcp",
   "title": "Axiocairn MCP",
-  "description": "US equity tail-risk MCP: 2022 crash stress tests, Downside Beta, Euler MRC & HAC alpha checks.",
-  "version": "2.2.0",
+  "description": "Full US equity & ETF tail-risk MCP: PORT Euler attribution, custom weights, Downside Beta & alpha.",
+  "version": "2.3.0",
   "websiteUrl": "https://axiocairn.com/connect",
   "remotes": [
     {

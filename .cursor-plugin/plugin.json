@@ -1,7 +1,7 @@
 {
   "name": "axiocairn",
-  "description": "Quantitative US equity tail-risk MCP: historical 2022 drawdown stress tests, crash-day Downside Beta, Ledoit-Wolf crisis covariance, Euler MRC, Newey-West HAC alpha checks, and 20-day historical regime matching across Top 500 US equities.",
-  "version": "2.2.0",
+  "description": "Quantitative tail-risk & PORT attribution MCP across full US equities and ETFs: 2022 daily-NAV stress tests, crash-day Downside Beta, constant-correlation crisis covariance (delta=0.08), custom weights, Euler Risk Contribution, and Newey-West HAC alpha checks.",
+  "version": "2.3.0",
   "author": {
     "name": "Axiocairn Team"
   },

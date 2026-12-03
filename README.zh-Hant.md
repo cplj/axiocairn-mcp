@@ -1,8 +1,13 @@
-# Axiocairn MCP — 美股尾部風險與市場結構伺服器
+# Axiocairn MCP — 全美股與 ETF 尾部風險與 PORT 歸因伺服器
 
-遠端 Streamable HTTP MCP 伺服器（`https://mcp.axiocairn.com/mcp`），供 Claude Desktop、ChatGPT、Cursor 與 Windsurf 呼叫可重現的美股前 500 大標的與 ETF 量化風險運算。
+遠端 Streamable HTTP MCP 伺服器（`https://mcp.axiocairn.com/mcp`），供 Claude Desktop、ChatGPT、Cursor 與 Windsurf 呼叫可重現的**全美股與 ETF** 量化風險與歐拉歸因運算。
 
-一般看盤介面常把平靜日與壓力日混在一起平均，容易低估大盤重挫時個股相關性急遽上升的影響。Axiocairn 以美股日線歷史資料（已做分割與股息調整，含公開 Yahoo Finance 市場資料，2020-2026）及官方 SEC EDGAR 申報為基礎，提供**崩盤日條件下行 β⁻（`SPY <= -1%`）**、**Ledoit-Wolf 危機共變異數**、**歐拉邊際風險貢獻（Euler MRC）**、**OLS + Newey-West HAC 真假 Alpha 剝離**、**經驗 CVaR99 肥尾倍數**與**歷史 20 日波動狀態對照**。
+## 雙層全美股覆蓋架構（Two-Tier Full US Coverage）
+
+- **Tier 1（0ms 核心 500 檔即時快照）**：500 檔代表性美股與 ETF，以還原權息日線資料（2020–2026）預先計算。
+- **Tier 2（全美股 NYSE / NASDAQ / AMEX 與 ETF 即時補算）**：支援任意合規美股、ADR 與主題 ETF（例如 `SOFI`、`DUOL`、`SCHD`），採用完全一致的 OLS + Newey-West HAC（`L=5`）、崩盤日下行 $\beta^-$（`SPY <= -1%`）、經驗 $\mathrm{ES}_{99}$／高斯 $\mathrm{VaR}_{99}$ 與 20 日歷史狀態配對公式即時補算並快取 24 小時，同步揭露樣本天數與低流動性（`<$5M/日` 或 `<252d`）提醒。
+
+一般看盤工具常將平靜日與壓力日混在一起平均，容易低估市場回撤時相關性急遽上升的風險。Axiocairn 明確拆分平靜期與危機期共變異數（常數相關收縮 $\delta = 0.08$），並透過精確 **PORT 歐拉風險貢獻（$\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$）** 拆解持倉集中度。
 
 > **僅供一般量化風險研究參考，非個人化或投資建議，不承諾任何結果或績效。**
 
@@ -20,26 +25,37 @@
 }
 ```
 
-進階存取方式請見 [axiocairn.com/pricing](https://axiocairn.com/pricing)。
+進階存取權限請見 [axiocairn.com/pricing](https://axiocairn.com/pricing)。
 
-## 6 個 MCP 工具（對應真實提問）
+## AI 代理觸發對照表（When AI Agents Should Call Axiocairn）
 
-| 工具 | 回答的真實問題 |
-|---|---|
-| `check_portfolio` | 「在 2022 歷史情境下，這組美股組合的歷史回撤與各檔歐拉尾部風險占比為何？」 |
-| `verify_alpha_vs_luck` | 「這檔美股過去的報酬是統計顯著 Alpha，還是主要來自高 Beta 市場曝險？」 |
-| `match_historical_regimes` | 「歷史上這檔股票出現類似波動狀態時，接下來 20 個交易日實際如何分布？」 |
-| `get_insider_anomalies` | 「這檔股票近期有沒有非 10b5-1 的 SEC Form 4 申報或下行 Beta 集中提醒？」 |
-| `get_iv_trap_map` | 「這檔股票目前的波動率分位與經驗 CVaR99 肥尾倍數（相對高斯 VaR99）為何？」 |
-| `scan_asymmetric_setups` | 「目前美股中哪些標的同時具備低波動壓縮、可控下行 β⁻ 與正歷史 20 日報酬偏態？」 |
+| 使用者提問意圖 | 建議呼叫工具 | 核心定量輸出 |
+|---|---|---|
+| 持倉崩盤回撤、風險集中度或自訂權重歸因 | `check_portfolio`（支援 `tickers`、選填 `weights`、`portfolio_usd`） | 2022 逐日淨值 MDD、PORT 因子敏感度（$\beta$、$\beta^-$、$N_{\text{eff}}$）、歐拉 $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$、平靜 vs 危機雙三角相關矩陣、純數學 $w_{\text{ERC}}$ 基準 |
+| 區分真實 Alpha 與高 $\beta$ 大盤槓桿 | `verify_alpha_vs_luck`（`ticker`） | 年化 OLS $\alpha$、Newey-West HAC $t$ 值（`L=5`）、$R^2$、靜態 $\beta$ vs 崩盤日 $\beta^-$ |
+| 查詢相似波動狀態後 20 日歷史分布 | `match_historical_regimes`（`ticker`） | 2020 年以來最相近 10 組非重疊 20 日歷史區間與 P25 / 中位數 / P75 報酬偏態 |
+| 比較厚尾崩盤損失與常態分布低估幅度 | `get_iv_trap_map`（`ticker`） | 20d/60d 實現波動率、252d 波動分位、高斯 $\mathrm{VaR}_{99}$、經驗 $\mathrm{ES}_{99}$、肥尾倍數 |
+| 檢查崩盤日 $\beta^-$ 放大與尾部槓桿異常 | `get_insider_anomalies`（`ticker`） | 市場結構尾部槓桿提醒（下行 $\beta^-$ 放大、肥尾擴張、綜合風險分數） |
+| 篩選低波動壓縮且具正偏態標的 | `scan_asymmetric_setups`（`limit`） | 結合低波動分位、可控 $\beta^-$ 與 P75/P25 不對稱比的排序清單 |
+
+## 權益對照：3 項免金鑰免費工具 vs. 6 項完整工具
+
+| 項目 | 免金鑰免費試用（無須 API Key） | 授權完整版（Core / Pro / Desk） |
+|---|---|---|
+| 協定與探索 | 完整 `initialize` + `tools/list` | 完整 `initialize` + `tools/list` |
+| 美股與 ETF 覆蓋 | 全美股與 ETF（核心 500 即時＋全美即時補算） | 全美股與 ETF（核心 500 即時＋全美即時補算） |
+| `check_portfolio`（含自訂權重與 PORT 歐拉歸因） | 完整 PORT 歸因與歐拉 $\mathrm{MRC}_i$ / $s_i$ | 完整 PORT 歸因與更高呼叫配額 |
+| `verify_alpha_vs_luck` | 完整 OLS + Newey-West HAC 輸出 | 完整 OLS + Newey-West HAC 輸出 |
+| `match_historical_regimes` | 前 3 組歷史相似區間 | 解鎖全部 10 組歷史相似區間 |
+| `get_iv_trap_map`、`get_insider_anomalies`、`scan_asymmetric_setups` | 預覽／Top #1 標的 | 完整輸出與 Top 7 高不對稱排序 |
 
 ## 網頁工作台與文件
 
-- **3D 持倉風險體檢台**：https://axiocairn.com/bench
+- **PORT 持倉體檢與一鍵 Desk Card**：https://axiocairn.com/bench
 - **Alpha vs. 運氣檢驗器**：https://axiocairn.com/verify
-- **公式參考**：https://axiocairn.com/formulas
+- **公式實驗室**：https://axiocairn.com/formulas
 - **連線指南**：https://axiocairn.com/connect
-- **存取說明**：https://axiocairn.com/pricing
+- **方案與存取**：https://axiocairn.com/pricing
 - **條款與隱私**：[服務條款](https://axiocairn.com/terms) | [隱私權政策](https://axiocairn.com/privacy)
 
 Axiocairn Team <support@axiocairn.com>

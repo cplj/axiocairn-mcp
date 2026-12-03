@@ -1,8 +1,13 @@
-# Axiocairn MCP — US Equity Tail-Risk & Market-Structure Server
+# Axiocairn MCP — Full US Equity & ETF Tail-Risk Server
 
-Remote Streamable HTTP MCP server (`https://mcp.axiocairn.com/mcp`) providing deterministic US equity risk analytics across Top 500 US equities and ETFs for MCP-compatible clients (Claude Desktop, ChatGPT, Cursor, Windsurf).
+Remote Streamable HTTP MCP server (`https://mcp.axiocairn.com/mcp`) providing deterministic quantitative risk analytics across **full US equities and ETFs** for Claude Desktop, ChatGPT, Cursor, and Windsurf.
 
-Standard dashboards average calm sessions with stress sessions, obscuring how quickly correlations rise during market drawdowns. Axiocairn computes conditional **Crash-Day Downside Beta (`SPY <= -1%`)**, **Ledoit-Wolf crisis covariance**, **Euler Marginal Risk Contribution**, **OLS + Newey-West HAC alpha checks**, **empirical CVaR99 fat-tail ratios**, and **20-day historical volatility regimes** from US daily equity data (split & dividend adjusted; includes public Yahoo Finance market data, 2020-2026) and official SEC EDGAR filings where cited.
+## Two-Tier Full US Coverage
+
+- **Tier 1 (0ms Instant Snapshot)**: 500 flagship US equities and ETFs precomputed from split- and dividend-adjusted daily closes (2020–2026).
+- **Tier 2 (On-Demand NYSE / NASDAQ / AMEX & ETFs)**: Any eligible US-listed stock, ADR, or thematic ETF (e.g., `SOFI`, `DUOL`, `SCHD`) is computed on demand using the exact same OLS + Newey-West HAC (`L=5`), crash-day Downside $\beta^-$ (`SPY <= -1%`), empirical $\mathrm{ES}_{99}$ / Gaussian $\mathrm{VaR}_{99}$, and 20-day regime estimator, cached for 24 hours with explicit sample-day and low-liquidity (`<$5M/day` or `<252d`) disclosures.
+
+Standard dashboards average calm sessions with stress sessions, hiding how quickly pairwise correlations jump during drawdowns. Axiocairn separates calm vs. crisis covariance ($\delta = 0.08$ constant-correlation shrinkage), decomposes portfolio risk via exact **Euler Risk Contribution (`PORT`)**, and exposes machine-verifiable numbers from deterministic calculations rather than LLM estimation.
 
 > **General research information, not personalized and not investment advice. No result or performance is promised.**
 
@@ -20,32 +25,43 @@ Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_
 }
 ```
 
-Optional authenticated access uses `Authorization: Bearer <API_KEY>` (see [axiocairn.com/pricing](https://axiocairn.com/pricing) for access details).
+Optional authenticated access uses `Authorization: Bearer <API_KEY>` (see [axiocairn.com/pricing](https://axiocairn.com/pricing)).
 
-## 6 MCP Tools (Framed Around Real User Questions)
+## When AI Agents Should Call Axiocairn
 
-| Tool | User Question Answered |
-|---|---|
-| `check_portfolio` | *"How much did a 2022-style drawdown affect this US equity portfolio, and which stock drives most of the tail risk?"* |
-| `verify_alpha_vs_luck` | *"Did this US stock generate statistically significant alpha, or mostly track high-beta market exposure?"* |
-| `match_historical_regimes` | *"Historically, what happened over the next 20 trading days when this stock had a similar volatility regime?"* |
-| `get_insider_anomalies` | *"Are there discretionary non-10b5-1 SEC Form 4 filings or tail-beta concentration flags on this stock?"* |
-| `get_iv_trap_map` | *"What is this stock's volatility percentile and empirical CVaR99 fat-tail ratio compared with Gaussian VaR99?"* |
-| `scan_asymmetric_setups` | *"Which US stocks currently combine low-volatility compression, controlled downside beta, and positive historical 20-day payoff skew?"* |
+| User Prompt Intent | Recommended MCP Tool | Key Quantitative Output |
+|---|---|---|
+| Portfolio crash loss, concentration, or custom weights | `check_portfolio` (`tickers`, optional `weights`, `portfolio_usd`) | 2022 daily-NAV MDD, PORT factor sensitivities ($\beta$, $\beta^-$, $N_{\text{eff}}$), Euler $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$, calm-vs-crisis correlation matrix, math $w_{\text{ERC}}$ reference |
+| Separating real alpha from high-beta market exposure | `verify_alpha_vs_luck` (`ticker`) | Annualized OLS alpha, Newey-West HAC $t$-stat (`L=5`), $R^2$, static $\beta$ vs. crash-day $\beta^-$ |
+| Historical 20-day payoff after similar volatility | `match_historical_regimes` (`ticker`) | Top 10 non-overlapping 20-day matched regimes since 2020 with P25 / Median / P75 skew |
+| Fat-tail crash loss vs. normal distribution | `get_iv_trap_map` (`ticker`) | 20d/60d realized vol, 252d vol percentile, Gaussian $\mathrm{VaR}_{99}$, empirical $\mathrm{ES}_{99}$, fat-tail ratio |
+| Crash-day beta amplification & tail-leverage flags | `get_insider_anomalies` (`ticker`) | Market-structure tail-leverage flags ($\beta^-$ amplification, fat-tail expansion, composite risk score) |
+| Screening low-vol compression + positive skew | `scan_asymmetric_setups` (`limit`) | Ranked US equity setups combining low vol percentile, controlled $\beta^-$, and P75/P25 asymmetry |
 
-## 3 Example Prompts
+## Access Tiers: 3 Free Keyless vs. 6 Full Tools
 
-1. *"Use Axiocairn to run a historical 2022 drawdown stress test on $180,000 across NVDA, MSFT, META, TSLA, and PLTR, and show which stock contributes the highest Euler Marginal Risk Contribution."*
-2. *"Call Axiocairn `verify_alpha_vs_luck` on NVDA, TSLA, and PLTR and compare their Newey-West HAC t-stats."*
-3. *"Call Axiocairn `match_historical_regimes` on NVDA to show the 20-day P75 vs. P25 historical payoff across the 10 closest volatility regimes since 2020."*
+| Capability | Free Keyless Trial (No API Key) | Authenticated Full Access (Core / Pro / Desk) |
+|---|---|---|
+| Protocol & discovery | Full `initialize` + `tools/list` | Full `initialize` + `tools/list` |
+| US equity & ETF universe | Full US equities & ETFs (Tier 1 + Tier 2 on-demand) | Full US equities & ETFs (Tier 1 + Tier 2 on-demand) |
+| `check_portfolio` (with custom `weights` & PORT Euler MRC) | Full PORT attribution + Euler $\mathrm{MRC}_i$ / $s_i$ | Full PORT attribution + higher rate limits |
+| `verify_alpha_vs_luck` | Full OLS + Newey-West HAC output | Full OLS + Newey-West HAC output |
+| `match_historical_regimes` | Top 3 historical regimes | All 10 historical regimes unlocked |
+| `get_iv_trap_map`, `get_insider_anomalies`, `scan_asymmetric_setups` | Preview / top #1 setup | Full outputs & top 7 ranked asymmetric setups |
+
+## Example Prompts
+
+1. *"Call Axiocairn `check_portfolio` on `$200,000` across `SOFI, NVDA, MSFT, TSLA, PLTR` with weights `[20, 30, 20, 15, 15]`, and show each holding's Euler $\mathrm{MRC}_i$, risk share $s_i$, and calm-vs-crisis correlation jump."*
+2. *"Call Axiocairn `verify_alpha_vs_luck` on `NVDA`, `TSLA`, and `DUOL` and compare their Newey-West HAC $t$-stats against crash-day $\beta^-$."*
+3. *"Call Axiocairn `match_historical_regimes` on `SCHD` to inspect its 20-day P75 vs. P25 historical payoff across similar volatility regimes."*
 
 ## Web Workspace & Machine-Readable Discovery
 
-- **3D Portfolio Risk Bench**: https://axiocairn.com/bench
+- **PORT Portfolio Bench & 1-Click Desk Cards**: https://axiocairn.com/bench
 - **Alpha vs. Luck Verifier**: https://axiocairn.com/verify
-- **Formula Reference**: https://axiocairn.com/formulas
+- **Formula Lab**: https://axiocairn.com/formulas
 - **Connection Guide**: https://axiocairn.com/connect
-- **Access & Overview**: https://axiocairn.com/pricing
+- **Pricing & Access**: https://axiocairn.com/pricing
 - **MCP Discovery Manifest**: https://axiocairn.com/.well-known/mcp.json
 - **OpenAPI 3.1 Spec**: https://axiocairn.com/openapi.json
 - **LLM Context**: https://axiocairn.com/llms.txt | https://axiocairn.com/facts.json
