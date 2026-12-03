@@ -1,4 +1,4 @@
-# Axiocairn MCP — Full US Equity & ETF Tail-Risk Server
+# Axiocairn MCP — Multi-Crisis US Equity & ETF Tail-Risk Server
 
 Remote Streamable HTTP MCP server (`https://mcp.axiocairn.com/mcp`) providing deterministic quantitative risk analytics across **full US equities and ETFs** for Claude Desktop, ChatGPT, Cursor, and Windsurf.
 
@@ -31,7 +31,7 @@ Optional authenticated access uses `Authorization: Bearer <API_KEY>` (see [axioc
 
 | User Prompt Intent | Recommended MCP Tool | Key Quantitative Output |
 |---|---|---|
-| Portfolio crash loss, concentration, or custom weights | `check_portfolio` (`tickers`, optional `weights`, `portfolio_usd`) | 2022 daily-NAV MDD, PORT factor sensitivities ($\beta$, $\beta^-$, $N_{\text{eff}}$), Euler $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$, calm-vs-crisis correlation matrix, math $w_{\text{ERC}}$ reference |
+| Portfolio crash loss, concentration, or custom weights | `check_portfolio` (`tickers`, optional `weights`, `portfolio_usd`) | 5-crisis crash replay (2008 · 2020 · observed 2022 daily-NAV · 2024 · 1970s), PORT factor sensitivities ($\beta$, $\beta^-$, $N_{\text{eff}}$), Euler $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$, calm-vs-crisis correlation matrix, math $w_{\text{ERC}}$ reference |
 | Separating real alpha from high-beta market exposure | `verify_alpha_vs_luck` (`ticker`) | Annualized OLS alpha, Newey-West HAC $t$-stat (`L=5`), $R^2$, static $\beta$ vs. crash-day $\beta^-$ |
 | Historical 20-day payoff after similar volatility | `match_historical_regimes` (`ticker`) | Top 10 non-overlapping 20-day matched regimes since 2020 with P25 / Median / P75 skew |
 | Fat-tail crash loss vs. normal distribution | `get_iv_trap_map` (`ticker`) | 20d/60d realized vol, 252d vol percentile, Gaussian $\mathrm{VaR}_{99}$, empirical $\mathrm{ES}_{99}$, fat-tail ratio |

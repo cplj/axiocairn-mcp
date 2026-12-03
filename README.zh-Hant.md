@@ -1,4 +1,4 @@
-# Axiocairn MCP — 全美股與 ETF 尾部風險與 PORT 歸因伺服器
+# Axiocairn MCP — 歷史極端崩盤重演與全美股厚尾風控伺服器
 
 遠端 Streamable HTTP MCP 伺服器（`https://mcp.axiocairn.com/mcp`），供 Claude Desktop、ChatGPT、Cursor 與 Windsurf 呼叫可重現的**全美股與 ETF** 量化風險與歐拉歸因運算。
 
@@ -31,7 +31,7 @@
 
 | 使用者提問意圖 | 建議呼叫工具 | 核心定量輸出 |
 |---|---|---|
-| 持倉崩盤回撤、風險集中度或自訂權重歸因 | `check_portfolio`（支援 `tickers`、選填 `weights`、`portfolio_usd`） | 2022 逐日淨值 MDD、PORT 因子敏感度（$\beta$、$\beta^-$、$N_{\text{eff}}$）、歐拉 $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$、平靜 vs 危機雙三角相關矩陣、純數學 $w_{\text{ERC}}$ 基準 |
+| 持倉崩盤回撤、風險集中度或自訂權重歸因 | `check_portfolio`（支援 `tickers`、選填 `weights`、`portfolio_usd`） | 五大歷史危機重演（2008 · 2020 · 2022 實證逐日淨值 · 2024 · 1970s）、PORT 因子敏感度（$\beta$、$\beta^-$、$N_{\text{eff}}$）、歐拉 $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$、平靜 vs 危機雙三角相關矩陣、純數學 $w_{\text{ERC}}$ 基準 |
 | 區分真實 Alpha 與高 $\beta$ 大盤槓桿 | `verify_alpha_vs_luck`（`ticker`） | 年化 OLS $\alpha$、Newey-West HAC $t$ 值（`L=5`）、$R^2$、靜態 $\beta$ vs 崩盤日 $\beta^-$ |
 | 查詢相似波動狀態後 20 日歷史分布 | `match_historical_regimes`（`ticker`） | 2020 年以來最相近 10 組非重疊 20 日歷史區間與 P25 / 中位數 / P75 報酬偏態 |
 | 比較厚尾崩盤損失與常態分布低估幅度 | `get_iv_trap_map`（`ticker`） | 20d/60d 實現波動率、252d 波動分位、高斯 $\mathrm{VaR}_{99}$、經驗 $\mathrm{ES}_{99}$、肥尾倍數 |

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Connect AI assistants to Axiocairn US equity tail-risk analytics via Streamable HTTP MCP: 2022 stress tests, crash-day Downside Beta, Euler MRC, and Newey-West HAC alpha checks.">
+  <meta name="description" content="Connect AI assistants to Axiocairn multi-crisis US equity tail-risk analytics via Streamable HTTP MCP: 5-crisis crash replay (2008–1970s), Downside Beta, Euler MRC, 13F crowding, and Newey-West HAC alpha checks.">
   <title>Axiocairn MCP</title>
   <style>
     :root { color-scheme: light; font: 17px/1.65 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111827; background: #ffffff; }
@@ -43,7 +43,7 @@
     <p>Anonymous <code>tools/list</code> and 3 keyless tools work without credentials across full US equities and ETFs. Optional authenticated access uses <code>Authorization: Bearer &lt;API_KEY&gt;</code>.</p>
     <h2>7 MCP Tools</h2>
     <div class="grid">
-      <article><h3>check_portfolio</h3><p>Actual 2022 daily-NAV drawdown stress test, optional custom weights, PORT factor sensitivity, constant-correlation crisis covariance (δ=0.08), 13F crowding quadrant, and Euler Risk Contribution (MRC_i / RC_i / s_i).</p></article>
+      <article><h3>check_portfolio</h3><p>5-crisis historical crash replay (2008 · 2020 · 2022 daily-NAV · 2024 · 1970s), optional custom weights, PORT factor sensitivity, constant-correlation crisis covariance (δ=0.08), 13F crowding quadrant, and Euler Risk Contribution (MRC_i / RC_i / s_i).</p></article>
       <article><h3>verify_alpha_vs_luck</h3><p>Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. hidden high-beta market exposure across full US equities and ETFs.</p></article>
       <article><h3>match_historical_regimes</h3><p>20-day realized forward payoff distribution across similar historical volatility regimes since 2020.</p></article>
       <article><h3>get_insider_anomalies</h3><p>Market-structure tail-leverage anomaly flags (downside beta amplification, fat-tail expansion, composite volatility risk score).</p></article>
