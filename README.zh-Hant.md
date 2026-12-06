@@ -63,7 +63,7 @@ Claude Desktop（於 Settings -> Connectors -> Add custom connector 貼上 `http
 
 一般工具將平靜日與危機日混在一起計算共變異數，掩蓋下跌時相關性急升的效應。Axiocairn 分開估計平靜期與危機期共變異數（採用固定 8% 強度的常數相關收縮 `delta = 0.08`），並以歐拉邊際風險貢獻拆解每檔持股佔整體危機波動的比例。
 
-資料來源為自 2020-01-02 起的還原權息美股日線（含公開市場資料與 Yahoo Finance），500 檔即時預算，其餘 NYSE、NASDAQ、AMEX 標的於查詢時即時補算並快取 24 小時。資料為註明資料日期的還原快照，非時間點歷史資料庫。
+資料為自 2020-01-02 起的還原權息美股日線，500 檔即時預算，其餘 NYSE、NASDAQ、AMEX 標的於查詢時即時補算並快取 24 小時。資料為註明資料日期的還原快照，非時間點歷史資料庫。
 
 組合與單股運算在 Cloudflare 邊緣節點無狀態執行（`0 STORED · STATELESS`）：代號與選填權重透過 HTTPS 傳送至 `mcp.axiocairn.com/mcp`，於記憶體內完成計算且不寫入磁碟。Axiocairn 未持有亦未主張 SOC 2 Type II 或 ISO 27001 認證。詳見 [axiocairn.com/trust](https://axiocairn.com/trust) 與 [axiocairn.com/formulas](https://axiocairn.com/formulas)。
 

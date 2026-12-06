@@ -2,7 +2,7 @@
 
 > Remote Streamable HTTP MCP server (`https://mcp.axiocairn.com/mcp`, protocol `2025-03-26`, version `2.2.2`) computing US equity and ETF tail-risk statistics across 500 precomputed tickers plus on-demand NYSE, NASDAQ, and AMEX symbols (24h cache): basket crash stress tests (-5% to -60%), observed 2022 daily-NAV drawdowns, crash-day down-day beta (`SPY <= -1%`), calm vs. crisis covariance using constant-correlation shrinkage (fixed 8% intensity, `delta = 0.08`), Euler crisis-volatility shares, OLS + Newey-West HAC (`L=5`) alpha t-tests, empirical ES99 vs. Gaussian VaR99, 20-day volatility regime matching, and price-and-volume crowding-proxy screens.
 
-Informational research only; not investment advice. No result or performance is promised. Computed from split- and dividend-adjusted US daily equity closes since 2020-01-02 (public market data, including Yahoo Finance). Stateless edge execution (`0 STORED · STATELESS`); no SOC 2 Type II or ISO 27001 certification claimed.
+Informational research only; not investment advice. No result or performance is promised. Computed from split- and dividend-adjusted US daily equity closes since 2020-01-02. Stateless edge execution (`0 STORED · STATELESS`); no SOC 2 Type II or ISO 27001 certification claimed.
 
 ## Connect
 

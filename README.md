@@ -72,7 +72,7 @@ Optional authenticated calls accept `Authorization: Bearer <API_KEY>` or `X-API-
 
 - Endpoint: `https://mcp.axiocairn.com/mcp` (Streamable HTTP, JSON-RPC 2.0, protocol `2025-03-26`).
 - Discovery: `https://axiocairn.com/.well-known/mcp.json`, `https://axiocairn.com/mcp/server-card`, `https://axiocairn.com/openapi.json`, `https://axiocairn.com/llms.txt`.
-- Coverage: 500 US stocks and ETFs precomputed from split- and dividend-adjusted daily closes starting 2020-01-02 (public market data, including Yahoo Finance). Any other NYSE, NASDAQ, or AMEX ticker is computed on demand with the same formulas and cached for 24 hours.
+- Coverage: 500 US stocks and ETFs precomputed from split- and dividend-adjusted daily closes starting 2020-01-02. Any other NYSE, NASDAQ, or AMEX ticker is computed on demand with the same formulas and cached for 24 hours.
 - Limits: equity history is an as-of dated snapshot of adjusted daily closes, not a point-in-time historical database. All 7 tools are read-only.
 
 Check live schemas without spending quota:
