@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Connect AI assistants to Axiocairn US equity tail-risk analytics via Streamable HTTP MCP: arbitrary-severity crash stress (-5% flash crashes to -60% systemic drawdowns), Downside Beta, Euler MRC, 13F crowding, and Newey-West HAC alpha checks.">
+  <meta name="description" content="Connect AI assistants to Axiocairn US equity tail-risk analytics via Streamable HTTP MCP: basket crash stress (-5% to -60%), down-day beta, constant-correlation crisis covariance (8% fixed intensity), Euler risk shares, and Newey-West alpha t-tests.">
   <title>Axiocairn MCP</title>
   <style>
     :root { color-scheme: light; font: 17px/1.65 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111827; background: #ffffff; }
@@ -28,31 +28,32 @@
 <body>
   <header>
     <nav>
-      <a href="https://axiocairn.com/bench">3D Crash Bench</a>
+      <a href="https://axiocairn.com/bench">Crash Bench</a>
       <a href="https://axiocairn.com/verify">Alpha Verifier</a>
       <a href="https://axiocairn.com/formulas">Formulas</a>
       <a href="https://axiocairn.com/connect">Connect MCP</a>
-      <a href="https://axiocairn.com/pricing">Access Overview</a>
+      <a href="https://axiocairn.com/trust">Trust</a>
+      <a href="https://axiocairn.com/pricing">Pricing</a>
     </nav>
     <h1>Axiocairn MCP</h1>
-    <p class="intro">Remote Streamable HTTP MCP server for quantitative tail-risk and PORT attribution across full US equities and ETFs (500 instant snapshot + NYSE/NASDAQ/AMEX on-demand with 24h cache). General research information, not investment advice.</p>
+    <p class="intro">Remote Streamable HTTP MCP server (version 2.2.2) for US equity and ETF tail-risk statistics across 500 precomputed tickers plus NYSE, NASDAQ, and AMEX names on demand (24h cache). Stateless edge execution (0 STORED &middot; STATELESS). Informational research only; not investment advice.</p>
   </header>
   <main id="content">
     <h2>Remote Endpoint</h2>
     <p class="endpoint">https://mcp.axiocairn.com/mcp</p>
-    <p>Anonymous <code>tools/list</code> and 3 keyless tools work without credentials across full US equities and ETFs. Optional authenticated access uses <code>Authorization: Bearer &lt;API_KEY&gt;</code>.</p>
-    <h2>7 MCP Tools</h2>
+    <p>No API key is required for <code>initialize</code>, <code>tools/list</code>, or 3 <code>tools/call</code> requests per UTC day per IP across all 7 read-only tools. Optional authenticated calls use <code>Authorization: Bearer &lt;API_KEY&gt;</code> or <code>X-API-Key: &lt;API_KEY&gt;</code>.</p>
+    <h2>7 Live MCP Tools</h2>
     <div class="grid">
-      <article><h3>check_portfolio</h3><p>Arbitrary-severity crash stress (-5% flash crashes to -60% systemic drawdowns with custom crisis correlation and historical reference presets), optional custom weights, PORT factor sensitivity, constant-correlation crisis covariance (δ=0.08), 13F crowding quadrant, and Euler Risk Contribution (MRC_i / RC_i / s_i).</p></article>
-      <article><h3>verify_alpha_vs_luck</h3><p>Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. hidden high-beta market exposure across full US equities and ETFs.</p></article>
-      <article><h3>match_historical_regimes</h3><p>20-day realized forward payoff distribution across similar historical volatility regimes since 2020.</p></article>
-      <article><h3>get_insider_anomalies</h3><p>Market-structure tail-leverage anomaly flags (downside beta amplification, fat-tail expansion, composite volatility risk score).</p></article>
-      <article><h3>get_iv_trap_map</h3><p>20d/60d realized volatility, 252d volatility percentile, Gaussian VaR99, empirical ES99/CVaR99, and fat-tail ratio.</p></article>
-      <article><h3>scan_asymmetric_setups</h3><p>Low-volatility compression, controlled downside beta, and positive historical 20-day payoff skew screen.</p></article>
-      <article><h3>query_composite_risk</h3><p>Natural-language or structured multi-factor risk query across Downside Beta, empirical 1d |ES99|, fat-tail ratio, and 13F institutional crowding (0–100).</p></article>
+      <article><h3>check_portfolio</h3><p>Basket stress losses (-5% to -60%), observed 2022 daily-NAV drawdown, static and down-day beta, constant-correlation crisis covariance (fixed 8% intensity, &delta;=0.08), and Euler crisis-volatility shares with optional custom weights.</p></article>
+      <article><h3>verify_alpha_vs_luck</h3><p>Annualized OLS alpha against SPY, Newey-West HAC (L=5) t-statistic, R&sup2;, static beta, and crash-day down-day beta.</p></article>
+      <article><h3>match_historical_regimes</h3><p>Ten closest non-overlapping 20-day volatility and return regimes since 2020-01-02 and realized 20-day forward payoff distribution (P25, median, P75).</p></article>
+      <article><h3>get_insider_anomalies</h3><p>Market-structure tail-risk score with down-day beta and down-day vs. static beta gap. Attaches no SEC filings (<code>sec_edgar_filings_attached: false</code>).</p></article>
+      <article><h3>get_iv_trap_map</h3><p>20-day and 60-day realized volatility, 252-day volatility percentile, Gaussian VaR99, empirical ES99, and fat-tail ratio. Realized daily returns only; no implied volatility.</p></article>
+      <article><h3>scan_asymmetric_setups</h3><p>Top-500 names ranked by historical 20-day P75/P25 payoff skew, with volatility percentile and down-day beta.</p></article>
+      <article><h3>query_composite_risk</h3><p>Natural-language or structured multi-factor filter across down-day beta, empirical ES99, fat-tail ratio, and a price-and-volume crowding proxy (<code>sec_13f_pit_attached: false</code>).</p></article>
     </div>
-    <h2>Public Benchmark, Crash Stress &amp; Audit Attestation APIs</h2>
-    <p>Daily market-wide tail-stress and 13F crowding benchmark with SHA-256 attestation: <a href="https://axiocairn.com/api/v2/indices/daily"><code>/api/v2/indices/daily</code></a>. Continuous arbitrary-severity crash stress (-5% to -60% + custom crisis correlation &amp; historical presets): <a href="https://axiocairn.com/api/v2/crisis-replay"><code>/api/v2/crisis-replay</code></a>. Zero-upload audit PDF formula attestation: <a href="https://axiocairn.com/api/v2/report-attestation"><code>/api/v2/report-attestation</code></a>. 3-second pre-check: <a href="https://axiocairn.com/api/v2/quick-check?ticker=TSLA"><code>/api/v2/quick-check</code></a>.</p>
+    <h2>Verification &amp; Discovery</h2>
+    <p>Canonical SHA-256 citation check: <a href="https://axiocairn.com/api/v2/citation/NVDA"><code>/api/v2/citation/NVDA</code></a>. Daily tail-stress index: <a href="https://axiocairn.com/api/v2/indices/daily"><code>/api/v2/indices/daily</code></a>. Server card: <a href="https://axiocairn.com/mcp/server-card"><code>/mcp/server-card</code></a>. Glama connector: <a href="https://glama.ai/mcp/connectors/com.axiocairn/mcp"><code>glama.ai/mcp/connectors/com.axiocairn/mcp</code></a>.</p>
   </main>
   <footer>
     <p>Axiocairn Team &middot; <a href="mailto:support@axiocairn.com">support@axiocairn.com</a> &middot; <a href="https://axiocairn.com/terms">Terms</a> &middot; <a href="https://axiocairn.com/privacy">Privacy</a></p>

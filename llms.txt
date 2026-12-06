@@ -1,37 +1,37 @@
 # Axiocairn MCP
 
-> Remote Streamable HTTP MCP server providing deterministic multi-crisis tail-risk and PORT factor analytics across full US equities and ETFs (500 flagship US tickers at 0ms + NYSE/NASDAQ/AMEX stocks and ETFs on-demand with 24h cache): arbitrary-severity crash stress testing (-5% flash crashes to -60% systemic drawdowns with custom crisis correlation and historical crisis presets), crash-day Downside Beta (SPY <= -1%), constant-correlation crisis covariance (delta=0.08), Euler Risk Contribution (MRC_i / RC_i / s_i) with custom weights, 13F crowding, zero-upload SHA-256 audit reports, OLS + Newey-West HAC alpha checks, empirical ES99/CVaR99 fat-tail ratios, and 20-day historical volatility regimes.
+> Remote Streamable HTTP MCP server (`https://mcp.axiocairn.com/mcp`, protocol `2025-03-26`, version `2.2.2`) computing US equity and ETF tail-risk statistics across 500 precomputed tickers plus on-demand NYSE, NASDAQ, and AMEX symbols (24h cache): basket crash stress tests (-5% to -60%), observed 2022 daily-NAV drawdowns, crash-day down-day beta (`SPY <= -1%`), calm vs. crisis covariance using constant-correlation shrinkage (fixed 8% intensity, `delta = 0.08`), Euler crisis-volatility shares, OLS + Newey-West HAC (`L=5`) alpha t-tests, empirical ES99 vs. Gaussian VaR99, 20-day volatility regime matching, and price-and-volume crowding-proxy screens.
 
-General research information, not personalized and not investment advice. No result or performance is promised. Built on US daily equity data (split and dividend adjusted; includes public Yahoo Finance market data, 2020-2026) and official SEC EDGAR filings where cited.
+Informational research only; not investment advice. No result or performance is promised. Computed from split- and dividend-adjusted US daily equity closes since 2020-01-02 (public market data, including Yahoo Finance). Stateless edge execution (`0 STORED · STATELESS`); no SOC 2 Type II or ISO 27001 certification claimed.
 
 ## Connect
 
-- Primary Streamable HTTP endpoint: https://mcp.axiocairn.com/mcp
+- Endpoint: https://mcp.axiocairn.com/mcp
 - Discovery manifest: https://axiocairn.com/.well-known/mcp.json
+- Server card: https://axiocairn.com/mcp/server-card
 - OpenAPI 3.1 spec: https://axiocairn.com/openapi.json
-- Public 07:00 ET Daily Indices (OTS SHA-256 JSON): https://axiocairn.com/api/v2/indices/daily
-- Arbitrary-Severity Crash Stress & Historical Reference API (`shock_pct`, `crisis_rho`): https://axiocairn.com/api/v2/crisis-replay
-- Zero-Upload Audit PDF Formula Attestation API: https://axiocairn.com/api/v2/report-attestation
-- 3-Second Instant Pre-Check API: https://axiocairn.com/api/v2/quick-check?ticker=TSLA
+- Citation verification: https://axiocairn.com/api/v2/citation/NVDA
+- Daily tail-stress index: https://axiocairn.com/api/v2/indices/daily
 - Connection guide: https://axiocairn.com/connect
-- Access overview: https://axiocairn.com/pricing
+- Pricing: https://axiocairn.com/pricing (Free: 3 calls/day keyless; Core: 50/day, $29/mo or $229/yr; Pro: no daily cap, $79/mo or $599/yr; Desk: no daily cap, 5 seats, $149/mo or $1,149/yr)
 
-## Tools
+## Seven tools
 
-Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_luck`, `match_historical_regimes`) plus free preview on `query_composite_risk` work without credentials across full US equities and ETFs. Optional `Authorization: Bearer <API_KEY>` unlocks full outputs across all 7 tools:
+No key is needed for `initialize`, `tools/list`, or 3 `tools/call` requests per UTC day per IP across all 7 read-only tools. Optional key: `Authorization: Bearer <API_KEY>` or `X-API-Key: <API_KEY>`.
 
-- `check_portfolio`: arbitrary-severity crash stress (-5% to -60% with custom crisis correlation and historical reference presets), optional custom `weights`, PORT factor sensitivities (beta, upside/downside beta, N_eff, systematic variance share), Euler Risk Contribution (MRC_i, RC_i, risk share s_i), calm-vs-crisis split-triangle correlation matrix, 13F crowding quadrant, and mathematical ERC reference weights.
-- `verify_alpha_vs_luck`: Factor-stripping OLS + Newey-West HAC (L=5) alpha vs. market-beta verification across full US equities & ETFs.
-- `match_historical_regimes`: 20-day historical forward payoff distributions across similar volatility regimes.
-- `get_insider_anomalies`: Market-structure tail-leverage anomaly flags (downside beta amplification, fat-tail expansion, composite volatility risk score).
-- `get_iv_trap_map`: 20d/60d realized volatility, 252-day volatility percentile, Gaussian VaR99, empirical ES99/CVaR99, and fat-tail ratio.
-- `scan_asymmetric_setups`: Low-volatility compression, controlled downside beta, and positive historical 20-day payoff skew screen.
-- `query_composite_risk`: Natural-language or structured multi-factor risk query filtering across Downside Beta, empirical 1d |ES99|, fat-tail ratio, 13F institutional crowding score (0-100), sector, and optional portfolio tickers.
+- `check_portfolio`: Basket stress loss (-5% to -60%), observed 2022 daily-NAV drawdown, static and down-day beta, constant-correlation crisis covariance (8% fixed intensity), and Euler shares of crisis volatility. Up to 20 tickers, optional `weights` and `portfolio_usd`.
+- `verify_alpha_vs_luck`: Annualized OLS alpha vs. SPY, Newey-West HAC (`L=5`) t-stat, R², static beta, and crash-day down-day beta.
+- `match_historical_regimes`: Ten closest non-overlapping 20-day volatility and return regimes since 2020-01-02 and realized 20-day forward payoff distribution (P25, median, P75). Free returns 3 of 10 matches with full summary stats.
+- `get_insider_anomalies`: Market-structure tail-risk score with down-day beta and down-day vs. static beta gap. No SEC filings attached (`sec_edgar_filings_attached: false`).
+- `get_iv_trap_map`: 20-day and 60-day realized volatility, 252-day volatility percentile, Gaussian VaR99, empirical ES99, and fat-tail ratio. Realized daily returns only; no implied volatility.
+- `scan_asymmetric_setups`: Top-500 names ranked by historical 20-day P75/P25 payoff skew, with volatility percentile and down-day beta. Free returns top 1 of 7.
+- `query_composite_risk`: Natural-language or structured multi-factor filter (`tickers`, `weights`, `sector`, `zone`, `min_downside_beta`, `min_crowding_score`, `min_es99_abs_pct`, `min_fat_tail`, `sort_by`, `limit`) using a price-and-volume crowding proxy (`sec_13f_pit_attached: false`). Free returns up to 5 rows; paid tiers up to 25.
 
 ## Documentation
 
 - [README](https://github.com/cplj/axiocairn-mcp/blob/main/README.md)
 - [Metadata](https://github.com/cplj/axiocairn-mcp/blob/main/server.json)
 - [Formulas](https://axiocairn.com/formulas)
+- [Trust](https://axiocairn.com/trust)
 - [Terms](https://axiocairn.com/terms)
 - [Privacy](https://axiocairn.com/privacy)

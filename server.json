@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.axiocairn/mcp",
-  "title": "Axiocairn MCP",
-  "description": "US equity & ETF tail-risk MCP (7 tools): -5% to -60% crash stress, Euler MRC & 13F crowding.",
-  "version": "2.5.2",
+  "name": "com.axiocairn/risk-mcp",
+  "title": "Axiocairn US Equity Tail-Risk MCP",
+  "description": "US equity tail-risk statistics: stress tests, down-day beta, Euler risk shares, alpha t-tests.",
+  "version": "2.2.2",
   "websiteUrl": "https://axiocairn.com/connect",
   "remotes": [
     {

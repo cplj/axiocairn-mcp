@@ -1,12 +1,12 @@
 # axiocairn-mcp
 
-Connection details for the **Axiocairn MCP server** (7 tools), a hosted remote Streamable HTTP service for quantitative tail-risk, PORT attribution, arbitrary-severity crash stress testing, and 13F institutional crowding across full US equities and ETFs (500 instant snapshot + NYSE/NASDAQ/AMEX on-demand with 24h cache): continuous -5% flash crashes to -60% systemic drawdowns with custom crisis correlation and historical presets, Upside/Downside Beta, constant-correlation crisis covariance (delta=0.08), custom portfolio weights, Euler Risk Contribution (MRC_i / RC_i / s_i), composite risk queries, zero-upload SHA-256 audit reports, Newey-West HAC alpha checks, and daily 07:00 ET OTS-attested benchmark indices.
+Connection details for the Axiocairn MCP server (7 read-only tools, version `2.2.2`), a hosted remote Streamable HTTP service for US equity and ETF tail-risk statistics across 500 precomputed tickers plus on-demand NYSE, NASDAQ, and AMEX symbols (24h cache): basket crash stress (-5% to -60%), observed 2022 daily-NAV drawdowns, down-day beta, constant-correlation crisis covariance (fixed 8% intensity, `delta = 0.08`), Euler crisis-volatility shares, OLS + Newey-West HAC (`L=5`) alpha t-tests, Gaussian VaR99 vs. empirical ES99, 20-day volatility regime matching, and price-and-volume crowding-proxy screens.
 
 This package contains no server code and no research content. Run `axiocairn-mcp` to print the endpoint and connection guide.
 
-- Endpoint: https://mcp.axiocairn.com/mcp (Streamable HTTP, anonymous `tools/list` and keyless tools)
+- Endpoint: https://mcp.axiocairn.com/mcp (Streamable HTTP; no key required for `initialize`, `tools/list`, or 3 tool calls per UTC day per IP)
 - Connection guide: https://axiocairn.com/connect
-- Access overview: https://axiocairn.com/pricing
+- Pricing: https://axiocairn.com/pricing
 - Documentation and releases: https://github.com/cplj/axiocairn-mcp
 
-General research information, not personalized and not investment advice.
+Informational research only; not investment advice.

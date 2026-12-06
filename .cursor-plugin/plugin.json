@@ -1,7 +1,7 @@
 {
   "name": "axiocairn",
-  "description": "Quantitative US equity & ETF tail-risk MCP (7 tools): arbitrary-severity crash stress (-5% flash crashes to -60% systemic drawdowns with custom crisis correlation and historical presets), Upside/Downside Beta, crisis covariance (delta=0.08), custom weights, Euler Risk Contribution, 13F crowding, zero-upload SHA-256 audit reports, and daily OTS benchmark indices.",
-  "version": "2.5.2",
+  "description": "US equity tail-risk MCP (7 tools): basket crash stress (-5% to -60%), down-day beta, constant-correlation crisis covariance (8% fixed intensity), Euler risk shares, Newey-West alpha t-tests, VaR99 vs. empirical ES99, and price-volume crowding-proxy screens.",
+  "version": "2.2.2",
   "author": {
     "name": "Axiocairn Team"
   },

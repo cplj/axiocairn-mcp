@@ -1,19 +1,24 @@
-# Axiocairn MCP — Multi-Crisis US Equity & ETF Tail-Risk Server
+# Axiocairn MCP
 
-Remote Streamable HTTP MCP server (`https://mcp.axiocairn.com/mcp`) providing deterministic quantitative risk analytics across **full US equities and ETFs** for Claude Desktop, ChatGPT, Cursor, and Windsurf.
+Remote Streamable HTTP MCP server (`https://mcp.axiocairn.com/mcp`, protocol `2025-03-26`, server version `2.2.2`) for US equity and ETF tail-risk statistics.
 
-## Two-Tier Full US Coverage
+Send a ticker or a weighted basket. Get back exact drawdown math, crash-day beta, Euler crisis-volatility shares, Newey-West alpha tests, and an as-of date with a SHA-256 citation hash anyone on your desk can verify.
 
-- **Tier 1 (0ms Instant Snapshot)**: 500 flagship US equities and ETFs precomputed from split- and dividend-adjusted daily closes (2020–2026).
-- **Tier 2 (On-Demand NYSE / NASDAQ / AMEX & ETFs)**: Any eligible US-listed stock, ADR, or thematic ETF (e.g., `SOFI`, `DUOL`, `SCHD`) is computed on demand using the exact same OLS + Newey-West HAC (`L=5`), crash-day Downside $\beta^-$ (`SPY <= -1%`), empirical $\mathrm{ES}_{99}$ / Gaussian $\mathrm{VaR}_{99}$, and 20-day regime estimator, cached for 24 hours with explicit sample-day and low-liquidity (`<$5M/day` or `<252d`) disclosures.
+[![Glama MCP connector](https://glama.ai/mcp/connectors/com.axiocairn/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.axiocairn/mcp)
 
-Standard dashboards average calm sessions with stress sessions, hiding how quickly pairwise correlations jump during drawdowns. Axiocairn separates calm vs. crisis covariance ($\delta = 0.08$ constant-correlation shrinkage), decomposes portfolio risk via exact **Euler Risk Contribution (`PORT`)**, and exposes machine-verifiable numbers from deterministic calculations rather than LLM estimation.
+> Informational research only; not investment advice. No result or performance is promised.
 
-> **General research information, not personalized and not investment advice. No result or performance is promised.**
+## Quick connect
 
-## 30-Second Remote Connection
+No API key is required for `initialize`, `tools/list`, or 3 `tools/call` requests per UTC day per IP across all 7 tools.
 
-Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_luck`, `match_historical_regimes`) work immediately without credentials:
+Claude Code:
+
+```bash
+claude mcp add --transport http axiocairn https://mcp.axiocairn.com/mcp
+```
+
+Cursor (`~/.cursor/mcp.json`):
 
 ```json
 {
@@ -25,64 +30,115 @@ Anonymous `tools/list` and 3 keyless tools (`check_portfolio`, `verify_alpha_vs_
 }
 ```
 
-Optional authenticated access uses `Authorization: Bearer <API_KEY>` (see [axiocairn.com/pricing](https://axiocairn.com/pricing)).
+Claude Desktop (Settings -> Connectors -> Add custom connector with `https://mcp.axiocairn.com/mcp`, or via `mcp-remote` in `claude_desktop_config.json`):
 
-## When AI Agents Should Call Axiocairn
-
-| User Prompt Intent | Recommended MCP Tool | Key Quantitative Output |
-|---|---|---|
-| Portfolio crash loss, concentration, or custom weights | `check_portfolio` (`tickers`, optional `weights`, `portfolio_usd`) | arbitrary-severity crash stress (-5% short-term sell-offs & flash crashes to -60% systemic drawdowns + custom crisis correlation & historical presets), PORT factor sensitivities ($\beta$, $\beta^-$, $N_{\text{eff}}$), Euler $\mathrm{MRC}_i$ / $\mathrm{RC}_i$ / $s_i$, calm-vs-crisis correlation matrix, math $w_{\text{ERC}}$ reference |
-| Separating real alpha from high-beta market exposure | `verify_alpha_vs_luck` (`ticker`) | Annualized OLS alpha, Newey-West HAC $t$-stat (`L=5`), $R^2$, static $\beta$ vs. crash-day $\beta^-$ |
-| Historical 20-day payoff after similar volatility | `match_historical_regimes` (`ticker`) | Top 10 non-overlapping 20-day matched regimes since 2020 with P25 / Median / P75 skew |
-| Fat-tail crash loss vs. normal distribution | `get_iv_trap_map` (`ticker`) | 20d/60d realized vol, 252d vol percentile, Gaussian $\mathrm{VaR}_{99}$, empirical $\mathrm{ES}_{99}$, fat-tail ratio |
-| Crash-day beta amplification & tail-leverage flags | `get_insider_anomalies` (`ticker`) | Market-structure tail-leverage flags ($\beta^-$ amplification, fat-tail expansion, composite risk score) |
-| Screening low-vol compression + positive skew | `scan_asymmetric_setups` (`limit`) | Ranked US equity setups combining low vol percentile, controlled $\beta^-$, and P75/P25 asymmetry |
-| Multi-factor composite screening (crowding + tail loss + $\beta^-$) | `query_composite_risk` (`query`, `min_beta_down`, `min_crowding`, `min_es99_abs_pct`, `min_fat_tail`, `sector`, `tickers`, `limit`) | Natural-language or structured composite risk screen with 13F institutional crowding score (`0–100`), quadrant tag, $\beta^+/\beta^-$ asymmetry, and optional portfolio Euler summary |
-
-## Access Tiers: 3 Free Keyless vs. 7 Full Tools
-
-| Capability | Free Keyless Trial (No API Key) | Authenticated Full Access (Core / Pro / Desk) |
-|---|---|---|
-| Protocol & discovery | Full `initialize` + `tools/list` (all 7 tools) | Full `initialize` + `tools/list` (all 7 tools) |
-| US equity & ETF universe | Full US equities & ETFs (Tier 1 + Tier 2 on-demand) | Full US equities & ETFs (Tier 1 + Tier 2 on-demand) |
-| `check_portfolio` (with custom `weights` & PORT Euler MRC) | Full PORT attribution + Euler $\mathrm{MRC}_i$ / $s_i$ + 13F crowding quadrant | Full PORT attribution + higher rate limits |
-| `verify_alpha_vs_luck` | Full OLS + Newey-West HAC output | Full OLS + Newey-West HAC output |
-| `match_historical_regimes` | Top 3 historical regimes | All 10 historical regimes unlocked |
-| `query_composite_risk` | Free preview (up to 5 matches + 13F crowding scores) | Full composite screener (up to 50 matches) |
-| `get_iv_trap_map`, `get_insider_anomalies`, `scan_asymmetric_setups` | Preview / top #1 setup | Full outputs & top 7 ranked asymmetric setups |
-
-## Public Daily 07:00 ET Benchmark Index (JSON + SHA-256 Attestation)
-
-AI agents and researchers can cite the daily public **Axiocairn Tail-Stress & 13F Crowding Index** without credentials:
-
-```bash
-curl -s https://axiocairn.com/api/v2/indices/daily
+```json
+{
+  "mcpServers": {
+    "axiocairn": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.axiocairn.com/mcp"]
+    }
+  }
+}
 ```
 
-Returns the daily market-wide tail-stress reading, 13F crowding aggregate, Top 10 `Crowded Exit` underlying equities (excluding daily-reset leveraged trading ETFs), and a canonical `ots_attestation.canonical_sha256` digest. Additional public/keyless REST endpoints include:
+Windsurf (`~/.codeium/windsurf/mcp_config.json`):
 
-- **Arbitrary-Severity Crash Stress & Historical Reference Replay (`GET`/`POST /api/v2/crisis-replay`)**: Continuous stress engine covering any shock depth (`-5%` short-term sell-offs & flash crashes to `-60%` systemic drawdowns) and custom crisis correlation (`ρ`), plus historical crisis presets, shared-Y underwater curves, and SHA-256 formula digest.
-- **Zero-Upload Audit PDF Attestation (`GET /api/v2/report-attestation`)**: Returns canonical server formula SHA-256 and entitlement status without uploading or storing portfolio holdings, backing 1-click verifiable client-side risk reports on `/bench`.
-- **3-Second Instant Pre-Check (`GET /api/v2/quick-check?ticker=TSLA`)**: Single-ticker $\beta^+/\beta^-$ asymmetry, empirical $\mathrm{ES}_{99}$, and 13F crowding score.
+```json
+{
+  "mcpServers": {
+    "axiocairn": {
+      "serverUrl": "https://mcp.axiocairn.com/mcp"
+    }
+  }
+}
+```
 
-## Example Prompts
+OpenAI Responses API tool entry:
 
-1. *"Call Axiocairn `check_portfolio` on `$200,000` across `SOFI, NVDA, MSFT, TSLA, PLTR` with weights `[20, 30, 20, 15, 15]`, and show each holding's Euler $\mathrm{MRC}_i$, risk share $s_i$, and calm-vs-crisis correlation jump."*
-2. *"Call Axiocairn `query_composite_risk` to find US stocks with Downside $\beta^- \ge 1.5$, empirical 1-day $|\mathrm{ES}_{99}| \ge 10\%$, and high 13F institutional crowding (`min_crowding: 65`)."*
-3. *"Call Axiocairn `verify_alpha_vs_luck` on `NVDA`, `TSLA`, and `DUOL` and compare their Newey-West HAC $t$-stats against crash-day $\beta^-$."*
-4. *"Call Axiocairn `match_historical_regimes` on `SCHD` to inspect its 20-day P75 vs. P25 historical payoff across similar volatility regimes."*
+```json
+{
+  "type": "mcp",
+  "server_label": "axiocairn",
+  "server_url": "https://mcp.axiocairn.com/mcp",
+  "require_approval": "never"
+}
+```
 
-## Web Workspace & Machine-Readable Discovery
+Optional authenticated calls accept `Authorization: Bearer <API_KEY>` or `X-API-Key: <API_KEY>`. Create a key at [axiocairn.com/connect](https://axiocairn.com/connect).
 
-- **PORT Portfolio Bench, 3-Sec Pre-Check & 1-Click Desk Cards**: https://axiocairn.com/bench
-- **Public 07:00 ET Tail-Stress & 13F Crowding Index**: https://axiocairn.com/api/v2/indices/daily
-- **Alpha vs. Luck Verifier**: https://axiocairn.com/verify
-- **Formula Lab**: https://axiocairn.com/formulas
-- **Connection Guide**: https://axiocairn.com/connect
-- **Pricing & Access**: https://axiocairn.com/pricing
-- **MCP Discovery Manifest**: https://axiocairn.com/.well-known/mcp.json
-- **OpenAPI 3.1 Spec**: https://axiocairn.com/openapi.json
-- **LLM Context**: https://axiocairn.com/llms.txt | https://axiocairn.com/facts.json
-- **Terms & Privacy**: [Terms](https://axiocairn.com/terms) | [Privacy](https://axiocairn.com/privacy)
+## For AI agents
+
+- Endpoint: `https://mcp.axiocairn.com/mcp` (Streamable HTTP, JSON-RPC 2.0, protocol `2025-03-26`).
+- Discovery: `https://axiocairn.com/.well-known/mcp.json`, `https://axiocairn.com/mcp/server-card`, `https://axiocairn.com/openapi.json`, `https://axiocairn.com/llms.txt`.
+- Coverage: 500 US stocks and ETFs precomputed from split- and dividend-adjusted daily closes starting 2020-01-02 (public market data, including Yahoo Finance). Any other NYSE, NASDAQ, or AMEX ticker is computed on demand with the same formulas and cached for 24 hours.
+- Limits: equity history is an as-of dated snapshot of adjusted daily closes, not a point-in-time historical database. All 7 tools are read-only.
+
+Check live schemas without spending quota:
+
+```bash
+curl -sS -X POST https://mcp.axiocairn.com/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Run one keyless call:
+
+```bash
+curl -sS -X POST https://mcp.axiocairn.com/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"verify_alpha_vs_luck","arguments":{"ticker":"NVDA"}}}'
+```
+
+Verify a ticker's canonical SHA-256 citation string via `GET https://axiocairn.com/api/v2/citation/NVDA`.
+
+## Seven live tools
+
+All 7 tools answer without an API key up to the free daily IP quota (3 calls per UTC day). Three tools return reduced previews on Free and full rows on paid tiers.
+
+| Tool | What it returns | Required input | Free-tier output |
+|---|---|---|---|
+| `check_portfolio` | Basket stress losses across market drops (-5% to -60%), observed 2022 daily-NAV drawdown where all holdings have 2022 prices, static and down-day beta, calm vs. crisis covariance (constant-correlation shrinkage, fixed 8% intensity), and each holding's Euler share of crisis volatility. Accepts up to 20 tickers and optional `weights` and `portfolio_usd`. | `tickers` | Full |
+| `verify_alpha_vs_luck` | Annualized OLS alpha against SPY, Newey-West HAC (`L=5`) t-statistic, R², static beta, crash-day down-day beta (`SPY <= -1%`), and verdict label. | `ticker` | Full |
+| `match_historical_regimes` | Ten closest non-overlapping 20-day volatility and return regimes since 2020-01-02, plus realized 20-day forward payoff distribution (P25, median, P75). | `ticker` | 3 of 10 matches (summary stats in full) |
+| `get_insider_anomalies` | Quantitative market-structure tail-risk score with down-day beta and the gap between down-day and static beta. Attaches no SEC filings (`sec_edgar_filings_attached: false`). | `ticker` | Full |
+| `get_iv_trap_map` | 20-day and 60-day realized volatility, 252-day volatility percentile, Gaussian VaR99, empirical ES99, and fat-tail ratio. Uses daily realized returns, not implied volatility. | `ticker` | Full |
+| `scan_asymmetric_setups` | Names in the 500-ticker snapshot ranked by P75/P25 historical 20-day payoff skew, with volatility percentile and down-day beta. Accepts optional `limit`. | none | Top 1 of 7 |
+| `query_composite_risk` | Multi-factor screening by natural-language `query` or structured filters (`tickers`, `weights`, `sector`, `zone`, `min_downside_beta`, `min_crowding_score`, `min_es99_abs_pct`, `min_fat_tail`, `sort_by`, `limit`). Uses a price-and-volume crowding proxy (`crowding_basis`; `sec_13f_pit_attached: false`). | none | Up to 5 rows (25 on paid tiers) |
+
+## Methodology and data handling
+
+Standard dashboards average calm sessions and stress sessions into one covariance matrix, which masks correlation jumps during selloffs. Axiocairn computes separate calm and crisis covariance matrices using constant-correlation shrinkage with a fixed 8% intensity (`delta = 0.08`), then allocates crisis volatility across holdings with exact Euler marginal risk contributions.
+
+Portfolio and ticker calculations run statelessly on Cloudflare edge workers (`0 STORED · STATELESS`). Tickers and optional weights travel over HTTPS to `mcp.axiocairn.com/mcp`, execute in memory, and are never written to disk. Axiocairn does not hold or claim SOC 2 Type II or ISO 27001 certification. Full details are on [axiocairn.com/trust](https://axiocairn.com/trust) and [axiocairn.com/formulas](https://axiocairn.com/formulas).
+
+## Example prompts
+
+1. `Use Axiocairn to check NVDA: is its excess return over SPY statistically significant, and what are its static and down-day betas?`
+2. `Use Axiocairn to compare SPY's Gaussian 99% VaR with its empirical 99% expected shortfall.`
+3. `Use Axiocairn to stress a $180,000 equal-weight basket of NVDA, MSFT, META, TSLA, and PLTR. Which holding carries the largest share of crisis volatility?`
+
+## Access and pricing
+
+| Tier | Daily MCP quota | Price (USD) |
+|---|---|---|
+| Free | 3 tool calls per UTC day per IP (no key) | $0 |
+| Core | 50 tool calls per UTC day | $29/mo or $229/yr |
+| Pro | No daily cap | $79/mo or $599/yr |
+| Desk | No daily cap, 5 seats | $149/mo or $1,149/yr |
+
+Full rate card: [axiocairn.com/pricing](https://axiocairn.com/pricing).
+
+## Links
+
+- Web bench and citation check: https://axiocairn.com/bench
+- Alpha vs. luck verifier: https://axiocairn.com/verify
+- Formulas: https://axiocairn.com/formulas
+- Connection guide: https://axiocairn.com/connect
+- Trust and stateless posture: https://axiocairn.com/trust
+- Glama connector listing and MCP Inspector: https://glama.ai/mcp/connectors/com.axiocairn/mcp
+- Daily public tail-stress index (JSON): https://axiocairn.com/api/v2/indices/daily
+- Terms and Privacy: [Terms](https://axiocairn.com/terms) | [Privacy](https://axiocairn.com/privacy)
 
 Axiocairn Team <support@axiocairn.com>

@@ -6,7 +6,7 @@ GUIDE = "https://axiocairn.com/connect"
 
 
 def main() -> None:
-    print("Axiocairn MCP server (hosted, anonymous tools/list and 3 keyless tools)")
+    print("Axiocairn MCP server v2.2.2 (hosted, 7 tools, 3 free calls/day keyless)")
     print("Endpoint: " + URL)
     print("Connection guide: " + GUIDE)
     print("This package contains no server code; it only prints connection details.")
