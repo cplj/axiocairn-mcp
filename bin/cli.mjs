@@ -44,7 +44,7 @@ Usage:
   npx axiocairn-mcp --check <SYMBOL> [--base-url <url>] [--json]
   npx axiocairn-mcp --stdio [--mcp-url <url>] [--api-key <key>]
 
-Plans & self-serve upgrades: ${UPGRADE_URL} (Pro $599/yr · Desk $149/mo or $1,149/yr)`);
+Plans & self-serve upgrades: ${UPGRADE_URL} (Pro $59/mo or $599/yr · Desk $149/mo or $1,149/yr, billed by DOINGNOTHING, LLC)`);
 }
 
 async function main() {

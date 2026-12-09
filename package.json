@@ -1,6 +1,6 @@
 {
   "name": "axiocairn-mcp",
-  "version": "0.1.0",
+  "version": "2.6.0",
   "description": "Zero-dependency Node.js CLI and JSON-RPC 2.0 stdio bridge for Axiocairn deterministic US equity tail-risk audits and MCP V2.",
   "type": "module",
   "license": "MIT",

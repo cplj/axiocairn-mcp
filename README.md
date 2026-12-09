@@ -1,8 +1,8 @@
 # Axiocairn MCP
 
-Remote Streamable HTTP MCP server (`https://mcp.axiocairn.com/mcp`, protocol `2025-03-26`, server version `2.2.2`) for US equity and ETF tail-risk statistics.
+Remote Streamable HTTP MCP server (`https://mcp.axiocairn.com/mcp`, protocol `2025-03-26`, server version `2.6.0`) for US equity and ETF tail-risk statistics.
 
-Send a ticker or a weighted basket. Get back exact drawdown math, crash-day beta, Euler crisis-volatility shares, Newey-West alpha tests, and an as-of date with a SHA-256 citation hash anyone on your desk can verify.
+Send a ticker or a weighted basket. Get back exact drawdown math, crash-day beta, Euler crisis-volatility shares, Newey-West alpha tests, and an as-of date with a deterministic `result_sha256` digest across all 7 tools (Free, Pro, and Desk) that anyone on your desk can independently verify.
 
 [![Glama MCP connector](https://glama.ai/mcp/connectors/com.axiocairn/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.axiocairn/mcp)
 
@@ -71,8 +71,8 @@ Optional authenticated calls accept `Authorization: Bearer <API_KEY>` or `X-API-
 ## For AI agents
 
 - Endpoint: `https://mcp.axiocairn.com/mcp` (Streamable HTTP, JSON-RPC 2.0, protocol `2025-03-26`).
-- Discovery: `https://axiocairn.com/.well-known/mcp.json`, `https://axiocairn.com/mcp/server-card`, `https://axiocairn.com/openapi.json`, `https://axiocairn.com/llms.txt`.
-- Coverage: 500 US stocks and ETFs precomputed from split- and dividend-adjusted daily closes starting 2020-01-02. Any other NYSE, NASDAQ, or AMEX ticker is computed on demand with the same formulas and cached for 24 hours.
+- Discovery: `https://axiocairn.com/.well-known/mcp.json`, `https://axiocairn.com/.well-known/mcp/server-card.json`, `https://axiocairn.com/mcp/server-card`, `https://axiocairn.com/openapi.json`, `https://axiocairn.com/llms.txt`.
+- Coverage: ~500 core US stocks and ETFs precomputed from split- and dividend-adjusted daily closes starting 2020-01-02. Any other NYSE, NASDAQ, or AMEX ticker is computed on demand with the same formulas and cached for 24 hours.
 - Limits: equity history is an as-of dated snapshot of adjusted daily closes, not a point-in-time historical database. All 7 tools are read-only.
 
 Check live schemas without spending quota:
@@ -124,11 +124,10 @@ Portfolio and ticker calculations run statelessly on Cloudflare edge workers (`0
 | Tier | Daily MCP quota | Price (USD) |
 |---|---|---|
 | Free | 3 tool calls per UTC day per IP (no key) | $0 |
-| Core | 50 tool calls per UTC day | $29/mo or $229/yr |
-| Pro | No daily cap | $79/mo or $599/yr |
-| Desk | No daily cap, 5 seats | $149/mo or $1,149/yr |
+| Pro | No daily cap, 1 API key | $59/mo or $599/yr |
+| Desk | No daily cap, 5 concurrent API keys, 10-portfolio batch pack | $149/mo or $1,149/yr |
 
-Full rate card: [axiocairn.com/pricing](https://axiocairn.com/pricing).
+Billed by DOINGNOTHING, LLC. Full rate card: [axiocairn.com/pricing](https://axiocairn.com/pricing).
 
 ## Links
 

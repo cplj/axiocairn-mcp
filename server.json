@@ -2,13 +2,59 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.axiocairn/risk-mcp",
   "title": "Axiocairn US Equity Tail-Risk MCP",
-  "description": "US equity tail-risk statistics: stress tests, down-day beta, Euler risk shares, alpha t-tests.",
-  "version": "2.2.2",
+  "description": "US equity tail-risk analytics: 7 deterministic tools, each result carries a SHA-256 digest.",
+  "version": "2.6.0",
   "websiteUrl": "https://axiocairn.com/connect",
+  "repository": {
+    "url": "https://github.com/cplj/axiocairn-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.axiocairn.com/mcp"
+      "url": "https://mcp.axiocairn.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. Bearer <API_KEY> created at https://axiocairn.com/connect. Leave it out to use the free allowance of 3 tool calls per UTC day.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tools": [
+        "check_portfolio",
+        "verify_alpha_vs_luck",
+        "match_historical_regimes",
+        "get_insider_anomalies",
+        "get_iv_trap_map",
+        "scan_asymmetric_setups",
+        "query_composite_risk"
+      ],
+      "result_integrity": {
+        "field": "result_sha256",
+        "applies_to": "every tools/call result across all 7 tools, on Free, Pro and Desk",
+        "algorithm": "SHA-256",
+        "preimage": "the result payload without result_sha256, as canonical sorted-key JSON: keys sorted at every level, no whitespace, UTF-8 bytes",
+        "serialization": "values as JavaScript JSON.stringify writes them (ECMA-262 number formatting)",
+        "deterministic": "the payload holds no request id and no clock value, so the same call on the same data date returns the same digest"
+      },
+      "daily_tool_calls": {
+        "free": 3,
+        "pro": "no_daily_cap",
+        "desk": "no_daily_cap",
+        "scope": "per account with an API key, per IP address without one; resets at 00:00 UTC",
+        "tools_list": "open, not counted"
+      },
+      "server_card": "https://axiocairn.com/.well-known/mcp.json",
+      "pricing_url": "https://axiocairn.com/pricing",
+      "terms_url": "https://axiocairn.com/terms",
+      "privacy_url": "https://axiocairn.com/privacy",
+      "contact": "support@axiocairn.com",
+      "notice": "Informational risk research only. Not investment advice."
+    }
+  }
 }
