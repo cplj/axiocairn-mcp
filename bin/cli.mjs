@@ -2,6 +2,7 @@
 import {
   DEFAULT_BASE_URL,
   DEFAULT_MCP_URL,
+  PACKAGE_VERSION,
   UPGRADE_URL,
   buildMcpClientConfig,
   fetchTickerCheck,
@@ -17,7 +18,8 @@ function parseArgs(argv) {
     baseUrl: process.env.AXIOCAIRN_BASE_URL || DEFAULT_BASE_URL,
     mcpUrl: process.env.AXIOCAIRN_MCP_URL || "",
     apiKey: process.env.AXIOCAIRN_API_KEY || "",
-    help: false
+    help: false,
+    version: false
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -29,6 +31,7 @@ function parseArgs(argv) {
     else if (a === "--mcp-url" && argv[i + 1]) out.mcpUrl = argv[++i];
     else if (a === "--api-key" && argv[i + 1]) out.apiKey = argv[++i];
     else if (a === "-h" || a === "--help") out.help = true;
+    else if (a === "-v" || a === "--version") out.version = true;
   }
   if (!out.mcpUrl) {
     out.mcpUrl = out.baseUrl === DEFAULT_BASE_URL ? DEFAULT_MCP_URL : `${out.baseUrl.replace(/\/+$/, "")}/mcp`;
@@ -43,12 +46,18 @@ Usage:
   npx axiocairn-mcp --print-config <claude|cursor|windsurf> [--stdio]
   npx axiocairn-mcp --check <SYMBOL> [--base-url <url>] [--json]
   npx axiocairn-mcp --stdio [--mcp-url <url>] [--api-key <key>]
+  npx axiocairn-mcp --version
 
-Plans & self-serve upgrades: ${UPGRADE_URL} (Pro $59/mo or $599/yr · Desk $149/mo or $1,149/yr, billed by DOINGNOTHING, LLC)`);
+Without a key: 3 MCP tool calls per UTC day. Pro $599/yr and Desk $149/mo or $1,149/yr have no daily cap.
+Plans: ${UPGRADE_URL}`);
 }
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  if (args.version) {
+    console.log(PACKAGE_VERSION);
+    return;
+  }
   if (args.help || (!args.printConfig && !args.check && !args.stdio)) {
     usage();
     process.exit(args.help ? 0 : 1);
@@ -61,6 +70,8 @@ async function main() {
         stdio: args.stdio
       });
       console.log(JSON.stringify(cfg, null, 2));
+      // stdout stays pure JSON so `> config.json` works; the plan note goes to stderr.
+      console.error(`Without a key: 3 MCP tool calls per UTC day. Pro $599/yr and Desk $149/mo or $1,149/yr have no daily cap: ${UPGRADE_URL}`);
       return;
     }
     if (args.check) {
@@ -87,7 +98,7 @@ async function main() {
   } catch (err) {
     console.error(`Error: ${err?.message || String(err)}`);
     if (err?.statusCode === 402 || err?.statusCode === 429) {
-      console.error(`Upgrade: ${err.upgradeUrl || UPGRADE_URL}`);
+      console.error(`Plans: ${err.upgradeUrl || UPGRADE_URL}`);
       process.exit(2);
     }
     process.exit(1);

@@ -3,7 +3,7 @@
   "name": "com.axiocairn/risk-mcp",
   "title": "Axiocairn US Equity Tail-Risk MCP",
   "description": "US equity tail-risk analytics: 7 deterministic tools, each result carries a SHA-256 digest.",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "websiteUrl": "https://axiocairn.com/connect",
   "repository": {
     "url": "https://github.com/cplj/axiocairn-mcp",
