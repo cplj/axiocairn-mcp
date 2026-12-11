@@ -1,5 +1,4 @@
-# Smithery.ai deployment and connection manifest for Axiocairn MCP (v2.6.0)
-# Drop at the root of https://github.com/cplj/axiocairn-mcp
+# Smithery.ai deployment and connection manifest for Axiocairn MCP (v2.6.1)
 # Works keyless on Free tier (3 tool calls/UTC day); set apiKey for Pro/Desk uncapped access.
 
 startCommand:
@@ -20,7 +19,7 @@ startCommand:
   commandFunction: |-
     (config) => ({
       command: 'node',
-      args: ['bin/axiocairn-mcp.mjs'],
+      args: ['bin/cli.mjs', '--stdio'],
       env: {
         ...(config.apiKey ? { AXIOCAIRN_API_KEY: config.apiKey } : {}),
         ...(config.endpointUrl ? { AXIOCAIRN_MCP_URL: config.endpointUrl } : {})
